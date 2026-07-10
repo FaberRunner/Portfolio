@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fabrizio L'Aprea — Junior QA Tester</title>
+<title>Fabrizio L'Aprea — Game QA Tester · Functional &amp; Localization (IT native) · Audio</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -112,6 +112,7 @@ h2{font-size:clamp(2.75rem,5vw,4rem);font-weight:800;letter-spacing:-0.025em;mar
 .rcard.sev-QM{border-left:3px solid var(--qmajor)}
 .rcard.sev-Qm{border-left:3px solid var(--qminor)}
 .rcard.sev-F{border-left:3px solid var(--feed)}
+.rcard.sev-m{border-left:3px solid var(--qminor)}
 
 /* Header: badges + summary */
 .rhead{padding:1.5rem 2rem 1.3rem;border-bottom:1px solid var(--border)}
@@ -124,6 +125,10 @@ h2{font-size:clamp(2.75rem,5vw,4rem);font-weight:800;letter-spacing:-0.025em;mar
 .b-Qm{background:var(--qminor-bg);color:var(--qminor)}
 .b-F{background:var(--feed-bg);color:var(--feed)}
 .b-plat{background:var(--accent-dim);color:var(--accent)}
+.b-m{background:var(--qminor-bg);color:var(--qminor)}
+.b-cat{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
+.fb-divider{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);border-top:1px dashed var(--border);padding-top:1.4rem;margin-top:0.4rem}
+.legend{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:0.05em;margin:-2.8rem 0 3.5rem;line-height:2}
 .rsummary{font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--text)}
 .rtags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .rtag{font-family:'Space Mono',monospace;font-size:9px;color:var(--text-muted);background:var(--surface);padding:2px 7px;border-radius:2px}
@@ -198,9 +203,9 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 <!-- HOME -->
 <div class="page active" id="page-home">
   <div class="inner">
-    <div class="eyebrow">Junior QA Tester — Game Testing</div>
+    <div class="eyebrow">Game QA Tester — Functional &amp; Localization (IT native) · Audio</div>
     <h1>Fabrizio<br>L'Aprea</h1>
-    <p class="hero-desc">Methodical game tester with a background in audio production and 20+ years of gaming experience across every major PlayStation generation. Focused on functional testing, bug documentation, and Audio QA.</p>
+    <p class="hero-desc">Methodical game tester with formal QA training and 20+ years of gaming across every major PlayStation generation. Core focus: functional testing and structured bug documentation. Native Italian speaker for Localization QA — with a trained ear from two decades of audio production for Audio QA.</p>
     <div class="hero-stats">
       <div><div class="stat-num">9</div><div class="stat-label">Bugs Documented</div></div>
       <div><div class="stat-num">5</div><div class="stat-label">Games Tested</div></div>
@@ -265,6 +270,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
     <div class="page-eyebrow">Portfolio</div>
     <h2>Games Tested</h2>
     <p class="page-lead">5 games across 3 platforms. Click a title to view the full bug report.</p>
+    <div class="legend">SEVERITY&nbsp; Critical · Major · Minor · Trivial &nbsp;&nbsp;·&nbsp;&nbsp; CATEGORY&nbsp; Functional · Visual · Audio · Localization &nbsp;&nbsp;·&nbsp;&nbsp; FEEDBACK = design observation, no severity</div>
     <div class="games-grid">
 
       <div class="gcard" onclick="showGame('destara')">
@@ -278,7 +284,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
             <div class="bug-line"><div class="dot F"></div>Damage pop-ups disappear too quickly</div>
           </div>
         </div>
-        <div class="gcard-foot"><div class="gcard-count">2 Bugs · 2 Feedback · Q.Major – Q.Minor</div><div class="gcard-cta">View Report →</div></div>
+        <div class="gcard-foot"><div class="gcard-count">2 Bugs · 2 Feedback · Minor</div><div class="gcard-cta">View Report →</div></div>
       </div>
 
       <div class="gcard" onclick="showGame('marvel')">
@@ -289,7 +295,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
             <div class="bug-line"><div class="dot Qm"></div>Audio preview missing for SE &amp; Ambient volume</div>
           </div>
         </div>
-        <div class="gcard-foot"><div class="gcard-count">1 Bug · Q.Minor · Audio</div><div class="gcard-cta">View Report →</div></div>
+        <div class="gcard-foot"><div class="gcard-count">1 Bug · Minor · Audio</div><div class="gcard-cta">View Report →</div></div>
       </div>
 
       <div class="gcard" onclick="showGame('forever')">
@@ -301,7 +307,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
             <div class="bug-line"><div class="dot Qm"></div>Italian localization error in Wasteland Tower</div>
           </div>
         </div>
-        <div class="gcard-foot"><div class="gcard-count">2 Bugs · Major – Q.Minor</div><div class="gcard-cta">View Report →</div></div>
+        <div class="gcard-foot"><div class="gcard-count">2 Bugs · Major – Minor</div><div class="gcard-cta">View Report →</div></div>
       </div>
 
       <div class="gcard" onclick="showGame('arc')">
@@ -314,7 +320,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
             <div class="bug-line"><div class="dot M"></div>Queen's ground slam penetrates bunker ceiling</div>
           </div>
         </div>
-        <div class="gcard-foot"><div class="gcard-count">3 Bugs · Q.Major – Q.Minor – Major</div><div class="gcard-cta">View Report →</div></div>
+        <div class="gcard-foot"><div class="gcard-count">3 Bugs · Major – Minor</div><div class="gcard-cta">View Report →</div></div>
       </div>
 
       <div class="gcard" onclick="showGame('helldivers')">
@@ -325,7 +331,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
             <div class="bug-line"><div class="dot M"></div>Grenade counter integer overflow — 4,294,967,279/4</div>
           </div>
         </div>
-        <div class="gcard-foot"><div class="gcard-count">1 Bug · Major · Game Logic</div><div class="gcard-cta">View Report →</div></div>
+        <div class="gcard-foot"><div class="gcard-count">1 Bug · Major · Functional</div><div class="gcard-cta">View Report →</div></div>
       </div>
 
     </div>
@@ -344,29 +350,30 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
     </div>
     <div class="reports">
 
-      <div class="rcard sev-QM">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-QM">Quality Major</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][Text] Some names are censored on the name entry screen</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Text]</span></div></div></div></div>
+      <div class="rcard sev-m">
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Functional</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][Text] Some names are censored on the name entry screen</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Text]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">By entering some common names, the censorship filter replaces the text with asterisks, making it impossible to use that name. In some cases, the same name is accepted if completed with the keyboard hint, while typing it manually censors it.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">The player should be able to write their own name in Italian without any problems.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The censorship filter replaces the text with asterisks, even if the name is legitimate.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Start the game</span></li><li><span class="step-n">2</span><span class="step-text">Start a new game and skip tutorial</span></li><li><span class="step-n">3</span><span class="step-text">Proceed to the name entry screen</span></li><li><span class="step-n">4</span><span class="step-text">Try entering: 'Mario' → replaced with *****. 'Francesco' → at letter C, 'Franc' is censored. With keyboard suggestion the name is accepted correctly.</span></li></ol></div>
         <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Attachments</span><span>—</span></div></div>
       </div>
 
-      <div class="rcard sev-Qm">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-Qm">Quality Minor</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][Text] Small text error during the "Superstition" Tutorial</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Text]</span></div></div></div></div>
+      <div class="rcard sev-m">
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Localization</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][Text] Small text error during the "Superstition" Tutorial</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Text]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">During the "Superstition" tutorial the text incorrectly reads: "potrai avere incontrare".</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">"...potrai incontrare personaggi e nemici completamente diversi!"</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">"...potrai avere incontrare personaggi e nemici completamente diversi!"</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Reach the 'Superstition' tutorial section and read the on-screen text</span></li></ol></div>
         <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Screenshot</span><a href="https://drive.google.com/file/d/1vM1DyklSuJek9-l5Ky9S8ykrRnER3TQc/view" target="_blank">View ↗</a></div></div>
       </div>
 
+      <div class="fb-divider">Design Feedback — observations for the dev team · no severity assigned</div>
       <div class="rcard sev-F">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Feedback</span><span class="badge b-F">Quality Minor</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UX][Game Logic] "Hunter" ability "Waiting" shows no noticeable damage change</div><div class="rtags"><span class="rtag">[UX]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Feedback</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UX][Game Logic] "Hunter" ability "Waiting" shows no noticeable damage change</div><div class="rtags"><span class="rtag">[UX]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">The "Hunter" skill "Waiting", which should increase strength and dexterity by 20–30–40%, doesn't show a noticeable impact on damage dealt (still 164 with "Sword"). May indicate a bug or undocumented design choice. Flagged for developer review.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Visible damage increase after activation.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">Damage remains unchanged (164).</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Activate the 'Waiting' skill → observe damage output before and after</span></li></ol></div>
         <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Attachments</span><span>—</span></div></div>
       </div>
 
       <div class="rcard sev-F">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Feedback</span><span class="badge b-F">Quality Minor</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][UX] Damage pop-ups remain visible too briefly on screen</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[UX]</span></div></div></div></div>
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Feedback</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][UX] Damage pop-ups remain visible too briefly on screen</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[UX]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">The pop-up showing damage dealt/received appears correctly, but remains visible for a very short time.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Pop-up visible long enough for the player to read.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">Pop-up disappears almost instantly.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Engage in combat → observe damage pop-up duration</span></li></ol></div>
         <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Attachments</span><span>—</span></div></div>
@@ -388,7 +395,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
     </div>
     <div class="reports">
       <div class="rcard sev-Qm rcard-full">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-Qm">Quality Minor</span><span class="badge b-plat">PS5</span></div><div><div class="rsummary">[UI][Audio] Preview function not triggered for most volume categories</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Audio]</span></div></div></div></div>
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Audio</span><span class="badge b-plat">PS5</span></div><div><div class="rsummary">[UI][Audio] Preview function not triggered for most volume categories</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Audio]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">In "Audio Settings", pressing Square is intended to trigger an audio preview for each volume category. However, the preview is only played for Voice volume.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Pressing Square triggers preview for all volume categories.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">Preview only plays for "Voice Volume". No audio feedback for "SE Volume" and "Ambient Volume".</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Start the game</span></li><li><span class="step-n">2</span><span class="step-text">Enter a match (online/offline)</span></li><li><span class="step-n">3</span><span class="step-text">Press Start → Options</span></li><li><span class="step-n">4</span><span class="step-text">Select "Audio Settings"</span></li><li><span class="step-n">5</span><span class="step-text">Navigate to each volume category</span></li><li><span class="step-n">6</span><span class="step-text">Press Square → observe missing audio feedback for SE and Ambient Volume</span></li></ol></div>
         <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Clip</span><a href="https://drive.google.com/file/d/1ujtM4gigH225WcBdek9m8PwTop5xmuD-/view" target="_blank">View ↗</a></div></div>
@@ -410,14 +417,14 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
     <div class="reports">
 
       <div class="rcard sev-M">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UX][Game Logic] Full refill achieved by pouring "Old Canned Water" into boiler</div><div class="rtags"><span class="rtag">[UX]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-cat">Functional</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UX][Game Logic] Full refill achieved by pouring "Old Canned Water" into boiler</div><div class="rtags"><span class="rtag">[UX]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">Pouring "Old Canned Water" into the boiler is blocked by game logic — yet all empty bottles in inventory are filled without consuming the resource. This breaks core survival mechanics.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Action is blocked; nothing happens in the inventory.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">All empty bottles are filled without consuming the Old Canned Water.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Find "Old Canned Water" and approach the boiler</span></li><li><span class="step-n">2</span><span class="step-text">Equip one or more empty bottles</span></li><li><span class="step-n">3</span><span class="step-text">Pour "Old Canned Water" into boiler</span></li><li><span class="step-n">4</span><span class="step-text">Game blocks the action, but all bottles are filled anyway</span></li></ol></div>
         <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Clip</span><a href="https://drive.google.com/file/d/1RhiS84SbVM0-fDbw9UwvIVBBocqEwCdQ/view" target="_blank">View ↗</a></div></div>
       </div>
 
-      <div class="rcard sev-Qm">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-Qm">Quality Minor</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UI][Localization] Text localization error in Wasteland Tower</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Localization]</span></div></div></div></div>
+      <div class="rcard sev-m">
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Localization</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UI][Localization] Text localization error in Wasteland Tower</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Localization]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">While exploring the Wasteland Tower area at its highest point, a tablet contains a localization error: missing word 'cui'.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">"se la sono cercata nel momento in <strong>cui</strong> ci hanno tagliato fuori dalle scorte di cibo"</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">"se la sono cercata nel momento in ci hanno tagliato fuori dalle scorte di cibo"</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Go to Wasteland Tower area</span></li><li><span class="step-n">2</span><span class="step-text">Reach the highest point</span></li><li><span class="step-n">3</span><span class="step-text">Find the 'big refrigerator' and look right</span></li><li><span class="step-n">4</span><span class="step-text">Check the tablet on the bed</span></li><li><span class="step-n">5</span><span class="step-text">Read the document text</span></li></ol></div>
         <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Clip</span><a href="https://drive.google.com/file/d/1wbG9cQQimNll68lGvXkVOBA5maU_Q8SV/view" target="_blank">View ↗</a></div></div>
@@ -439,8 +446,8 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
     </div>
     <div class="reports">
 
-      <div class="rcard sev-QM">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-QM">Quality Major</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UI][Game Logic] Quest "Serata Film" appears active on wrong maps</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
+      <div class="rcard sev-M">
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-cat">Functional</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UI][Game Logic] Quest "Serata Film" appears active on wrong maps</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">The quest "Serata Film", assigned by merchant Apollo to the map Stella Montis, appears highlighted as active in the quest panel even when the player is deployed on a completely different map.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">The "Serata Film" quest should appear highlighted as active only when the player is deployed at Stella Montis.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The quest appears highlighted as active on all tested maps, regardless of the player's current location.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Accept the "Serata Film" quest from merchant Apollo (assigned location: Stella Montis)</span></li><li><span class="step-n">2</span><span class="step-text">Deploy to any map other than Stella Montis</span></li><li><span class="step-n">3</span><span class="step-text">Open the in-game map panel</span></li><li><span class="step-n">4</span><span class="step-text">Check the quest list on the left side</span></li><li><span class="step-n">5</span><span class="step-text">Observe "Serata Film" highlighted in white (active) despite being in the wrong map</span></li></ol>
         <div class="note"><p><strong>Note —</strong> Maps tested. Bug confirmed (100% repro): Spazioporto ✓ · Città Sepolta ✓ · Campo di Battaglia della Diga ✓ · Varco Blu ✓. Correct behavior: Stella Montis — quest highlighted as expected.</p></div></div>
@@ -453,8 +460,8 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
         </div>
       </div>
 
-      <div class="rcard sev-Qm">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-Qm">Quality Minor</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[Audio][Game Logic] Apollo's "Serata Film" voice line triggers on wrong maps</div><div class="rtags"><span class="rtag">[Audio]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
+      <div class="rcard sev-m">
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Audio</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[Audio][Game Logic] Apollo's "Serata Film" voice line triggers on wrong maps</div><div class="rtags"><span class="rtag">[Audio]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">Merchant Apollo's voice line referencing the "Serata Film" quest — assigned to Stella Montis — triggers during raids on unrelated maps, with no connection to the player's current location.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Apollo's voice line referencing "Serata Film" should trigger only when the player is deployed at Stella Montis.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The voice line triggers on unrelated maps during raids unrelated to Stella Montis.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Accept the "Serata Film" quest from merchant Apollo (assigned location: Stella Montis)</span></li><li><span class="step-n">2</span><span class="step-text">Deploy to any map other than Stella Montis</span></li><li><span class="step-n">3</span><span class="step-text">Start the raid</span></li><li><span class="step-n">4</span><span class="step-text">Apollo's voice line referencing the Stella Montis quest may fire at the start of the session</span></li></ol>
         <div class="note"><p><strong>Note —</strong> On Stella Montis itself, the voice line did not trigger in 2 tested runs — possibly suppressed by another active quest on the same map. Flagged for developer review.</p></div></div>
@@ -462,7 +469,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
       </div>
 
       <div class="rcard sev-M rcard-full">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[Game Logic][3D Models] Queen's ground slam attack penetrates bunker ceiling during Harvester event — Dam Battlegrounds</div><div class="rtags"><span class="rtag">[Game Logic]</span><span class="rtag">[3D Models]</span></div></div></div></div>
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-cat">Functional</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[Game Logic][3D Models] Queen's ground slam attack penetrates bunker ceiling during Harvester event — Dam Battlegrounds</div><div class="rtags"><span class="rtag">[Game Logic]</span><span class="rtag">[3D Models]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">During the Harvester event on Dam Battlegrounds, the Queen performs a ground slam attack near the underground bunker located at Red Lakes, adjacent to the Raider Hatch. Despite the player being fully inside the bunker, the attack penetrates the bunker ceiling — which is the Queen's floor level — dealing damage to players inside regardless of their position. The Queen's leg visibly clips through the structure above.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">The bunker ceiling should block the Queen's ground slam. Players inside should receive no damage unless directly exposed.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The Queen's leg clips through the bunker ceiling. Damage is dealt to players inside, even when positioned away from the entrance and behind solid cover.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Verify the Harvester event is active on Dam Battlegrounds</span></li><li><span class="step-n">2</span><span class="step-text">Deploy into the map</span></li><li><span class="step-n">3</span><span class="step-text">Locate the underground bunker at Red Lakes, adjacent to the Raider Hatch</span></li><li><span class="step-n">4</span><span class="step-text">Position inside the bunker</span></li><li><span class="step-n">5</span><span class="step-text">Engage the Queen until she performs a ground slam near the bunker</span></li><li><span class="step-n">6</span><span class="step-text">Observe leg clipping through the ceiling and damage dealt to players inside</span></li></ol></div>
         <div class="rfoot">
@@ -489,7 +496,7 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
     </div>
     <div class="reports">
       <div class="rcard sev-M rcard-full">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-plat">PS5</span></div><div><div class="rsummary">[Game Logic][UI] Grenade counter displays an extreme incorrect value after rapid equipment actions</div><div class="rtags"><span class="rtag">[Game Logic]</span><span class="rtag">[UI]</span></div></div></div></div>
+        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-cat">Functional</span><span class="badge b-plat">PS5</span></div><div><div class="rsummary">[Game Logic][UI] Grenade counter displays an extreme incorrect value after rapid equipment actions</div><div class="rtags"><span class="rtag">[Game Logic]</span><span class="rtag">[UI]</span></div></div></div></div>
         <div class="rdesc"><span class="field-label">Description</span><span class="field-text">Following repeated actions of equipping grenades combined with opening and closing the stratagem menu (L1), the system generates an incorrect count. The grenade display reports an extremely high value (4,294,967,279 out of 4), completely removing any challenge or resource management from the gameplay.</span></div>
         <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">The grenade counter should display the correct amount of grenades available (max 4).</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The counter displays 4,294,967,279/4, giving the player unlimited effective grenades and breaking gameplay balance.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Start the game and deploy into a mission</span></li><li><span class="step-n">2</span><span class="step-text">Equip grenades from your loadout</span></li><li><span class="step-n">3</span><span class="step-text">Throw all grenades until one remains</span></li><li><span class="step-n">4</span><span class="step-text">Throw the last grenade and immediately open and close the stratagem menu (L1) multiple times</span></li><li><span class="step-n">5</span><span class="step-text">Observe the Helldiver holding a grenade despite the counter showing 0</span></li><li><span class="step-n">6</span><span class="step-text">Throw the grenade — counter jumps to an extreme value (4,294,967,279/4)</span></li></ol></div>
         <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Screenshot</span><a href="https://drive.google.com/file/d/1eHeOQIv2KS23ZaxJ2huAbOtoakjI0pLF/view" target="_blank">View ↗</a></div></div>
