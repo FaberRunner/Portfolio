@@ -1,520 +1,803 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fabrizio L'Aprea — Game QA Tester · Functional &amp; Localization (IT native) · Audio</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fabrizio L'Aprea — Game QA Tester</title>
+<meta name="description" content="Game QA Tester — functional, localization (IT native) and audio QA. Nine documented bugs across five titles and three platforms, with full repro steps and evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Martian+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#080b0f;--surface:#0d1117;--card:#111820;--border:#1c2430;
-  --accent:#00e5b0;--accent-dim:rgba(0,229,176,0.1);--accent-glow:rgba(0,229,176,0.05);
-  --text:#ecf0f5;--text-muted:#4a5a6e;--text-mid:#7a8fa8;
-  --major:#e05252;--major-bg:rgba(224,82,82,0.08);
-  --qmajor:#e0a052;--qmajor-bg:rgba(224,160,82,0.08);
-  --qminor:#5294e0;--qminor-bg:rgba(82,148,224,0.08);
-  --feed:#6e7a88;--feed-bg:rgba(110,122,136,0.08);
+  --paper:#e5e4e0; --card:#f3f2ef; --card2:#eceae6;
+  --ink:#121211; --ink2:#55534d; --ink3:#8b887f;
+  --rule:#cdcbc4; --rule2:#dddbd5;
+  --signal:#d6453f;
+  --sev-critical:#8d1c13; --sev-major:#d6453f; --sev-minor:#2d5f99; --sev-trivial:#7a776f; --sev-feedback:#2d7a58;
+  --ok:#2d7a58;
+  --mono:'Martian Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
-html,body{height:100%;overflow:hidden}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text)}
-.page{position:fixed;top:60px;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;transition:opacity 0.2s}
-.page.active{opacity:1;pointer-events:all}
-.page::-webkit-scrollbar{width:3px}
-.page::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 4rem;background:rgba(8,11,15,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-.nav-logo{font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:0.1em;cursor:pointer;user-select:none}
-.nav-links{display:flex;gap:2.5rem}
-.nav-links button{background:none;border:none;cursor:pointer;font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:0.08em;transition:color 0.15s;padding:4px 0;text-transform:uppercase}
-.nav-links button:hover,.nav-links button.active{color:var(--accent)}
-
-/* LAYOUT */
-.inner{max-width:1440px;margin:0 auto;padding:5rem 4rem}
-.inner.page-inner{padding-top:3.5rem;padding-bottom:4rem}
-
-/* HERO */
-#page-home .inner{display:flex;flex-direction:column;justify-content:center;min-height:100%;padding-left:6rem;padding-right:6rem}
-.eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:2.5rem;display:flex;align-items:center;gap:1rem}
-.eyebrow::before{content:'';width:40px;height:1px;background:var(--accent)}
-h1{font-size:clamp(4.5rem,8vw,7.5rem);font-weight:900;line-height:0.92;letter-spacing:-0.03em;margin-bottom:3rem}
-.hero-desc{font-size:1.15rem;font-weight:300;color:var(--text-mid);max-width:580px;line-height:1.85;margin-bottom:4rem}
-.hero-stats{display:flex;gap:5rem;margin-bottom:4rem;padding:2.5rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.stat-num{font-size:3rem;font-weight:900;color:var(--accent);line-height:1;letter-spacing:-0.02em}
-.stat-label{font-family:'Space Mono',monospace;font-size:9px;color:var(--text-muted);letter-spacing:0.15em;margin-top:8px;text-transform:uppercase}
-.hero-actions{display:flex;gap:1.25rem}
-.btn{padding:0.9rem 2.2rem;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;cursor:pointer;border:none;transition:all 0.15s;text-decoration:none;display:inline-flex;align-items:center;text-transform:uppercase;font-weight:700}
-.btn-primary{background:var(--accent);color:#080b0f}
-.btn-primary:hover{opacity:0.85;transform:translateY(-1px)}
-.btn-outline{background:transparent;color:var(--accent);border:1px solid rgba(0,229,176,0.4)}
-.btn-outline:hover{background:var(--accent-dim);border-color:var(--accent);transform:translateY(-1px)}
-.hero-foot{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.hero-foot span{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-muted)}
-.hero-foot a{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-muted);text-decoration:none;transition:color 0.15s}
-.hero-foot a:hover{color:var(--accent)}
-
-/* SECTION HEADERS */
-.page-eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1rem}
-h2{font-size:clamp(2.75rem,5vw,4rem);font-weight:800;letter-spacing:-0.025em;margin-bottom:1.25rem;line-height:1.05}
-.page-lead{color:var(--text-mid);font-size:1.15rem;font-weight:300;max-width:640px;line-height:1.8;margin-bottom:4rem}
-
-/* ABOUT */
-.about-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:6rem;align-items:start}
-.about-copy p{font-size:1rem;font-weight:300;color:var(--text-mid);line-height:1.9;margin-bottom:1.5rem}
-.about-copy p strong{color:var(--text);font-weight:600}
-.about-cards{display:flex;flex-direction:column;gap:1.1rem}
-.acard{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.4rem 1.75rem}
-.acard-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px}
-.acard-val{font-size:1rem;font-weight:600;color:var(--text)}
-.acard-sub{font-size:0.83rem;color:var(--text-muted);margin-top:5px;font-weight:300}
-
-/* SKILLS */
-.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.sgroup{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:2rem 1.75rem}
-.sgroup-title{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.25rem}
-.stags{display:flex;flex-wrap:wrap;gap:0.6rem}
-.stag{background:var(--accent-dim);color:var(--accent);font-family:'Space Mono',monospace;font-size:11px;padding:6px 12px;border-radius:2px;letter-spacing:0.04em}
-
-/* PORTFOLIO INDEX — larger cards */
-.games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.gcard{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.15s}
-.gcard:hover{border-color:rgba(0,229,176,0.35);transform:translateY(-3px)}
-.gcard-top{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem}
-.gcard-name{font-size:1.2rem;font-weight:700;margin-bottom:6px;line-height:1.3}
-.gcard-meta{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:0.04em}
-.plat{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:6px 14px;font-family:'Space Mono',monospace;font-size:11px;color:var(--text-mid);flex-shrink:0;white-space:nowrap}
-.gcard-body{padding:1.5rem 2rem 1.75rem}
-.gcard-type{font-size:0.9rem;font-weight:300;color:var(--text-muted);font-style:italic;margin-bottom:1.25rem}
-.bug-lines{display:flex;flex-direction:column;gap:0.65rem}
-.bug-line{display:flex;align-items:center;gap:0.65rem;font-size:0.9rem;color:var(--text-mid);line-height:1.4}
-.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.dot.M{background:var(--major)}.dot.QM{background:var(--qmajor)}.dot.Qm{background:var(--qminor)}.dot.F{background:var(--feed)}
-.gcard-foot{padding:1.25rem 2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.gcard-count{font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted)}
-.gcard-cta{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent)}
-
-/* DETAIL PAGES */
-.back-btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Space Mono',monospace;font-size:11px;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:0;transition:color 0.15s;margin-bottom:2.5rem;text-transform:uppercase;letter-spacing:0.06em}
-.back-btn:hover{color:var(--accent)}
-.detail-header{margin-bottom:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--border)}
-.detail-header h2{margin-bottom:1.25rem}
-.meta-row{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem}
-.meta-pill{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:5px 12px;font-family:'Space Mono',monospace;font-size:10px;color:var(--text-mid);letter-spacing:0.04em}
-.detail-context{font-size:0.88rem;font-weight:300;color:var(--text-muted);font-style:italic}
-
-/* BUG REPORT CARDS — 2-COLUMN GRID */
-.reports{display:grid;grid-template-columns:repeat(2,1fr);gap:2.25rem;align-items:start}
-.rcard-full{grid-column:1/-1}
-
-.rcard{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.rcard.sev-M{border-left:3px solid var(--major)}
-.rcard.sev-QM{border-left:3px solid var(--qmajor)}
-.rcard.sev-Qm{border-left:3px solid var(--qminor)}
-.rcard.sev-F{border-left:3px solid var(--feed)}
-.rcard.sev-m{border-left:3px solid var(--qminor)}
-
-/* Header: badges + summary */
-.rhead{padding:1.5rem 2rem 1.3rem;border-bottom:1px solid var(--border)}
-.rhead-top{display:flex;align-items:flex-start;gap:1.25rem;flex-wrap:wrap}
-.rbadges{display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;flex-shrink:0;padding-top:2px}
-.badge{font-family:'Space Mono',monospace;font-size:9px;padding:4px 9px;border-radius:2px;letter-spacing:0.05em;white-space:nowrap;text-transform:uppercase}
-.b-type{background:var(--surface);color:var(--text-mid);border:1px solid var(--border)}
-.b-M{background:var(--major-bg);color:var(--major)}
-.b-QM{background:var(--qmajor-bg);color:var(--qmajor)}
-.b-Qm{background:var(--qminor-bg);color:var(--qminor)}
-.b-F{background:var(--feed-bg);color:var(--feed)}
-.b-plat{background:var(--accent-dim);color:var(--accent)}
-.b-m{background:var(--qminor-bg);color:var(--qminor)}
-.b-cat{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
-.fb-divider{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);border-top:1px dashed var(--border);padding-top:1.4rem;margin-top:0.4rem}
-.legend{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-muted);letter-spacing:0.05em;margin:-2.8rem 0 3.5rem;line-height:2}
-.rsummary{font-size:1.05rem;font-weight:600;line-height:1.4;color:var(--text)}
-.rtags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
-.rtag{font-family:'Space Mono',monospace;font-size:9px;color:var(--text-muted);background:var(--surface);padding:2px 7px;border-radius:2px}
-
-/* BUG REPORT CARD INTERNALS */
-/* Description: full width; Expected+Actual: 2-col; Steps: full width */
-.rdesc{padding:1.6rem 2rem;border-bottom:1px solid var(--border)}
-.r2col{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)}
-.rcol{padding:1.4rem 2rem;border-right:1px solid var(--border)}
-.rcol:last-child{border-right:none}
-
-.field-label{
-  font-family:'Space Mono',monospace;font-size:9px;
-  color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;
-  display:block;margin-bottom:0.75rem;
-  padding-bottom:0.45rem;border-bottom:1px solid rgba(0,229,176,0.18);
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.5;
+  min-height:100vh; display:flex; flex-direction:column;
 }
-.field-text{font-size:0.87rem;font-weight:300;color:var(--text);line-height:1.75;opacity:0.85}
+.grain{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+.mono{font-family:var(--mono)}
+.lbl{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
 
-.rfull{padding:1.5rem 2rem;border-bottom:1px solid var(--border);background:rgba(0,0,0,0.14)}
-.rfull:last-of-type{border-bottom:none}
-.steps-ol{list-style:none;display:flex;flex-direction:column;gap:0.55rem;margin-top:0.1rem}
-.steps-ol li{display:flex;gap:0.85rem;align-items:flex-start}
-.step-n{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent);background:var(--accent-dim);width:20px;height:20px;border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-.step-text{font-size:0.86rem;font-weight:300;color:var(--text);line-height:1.7;opacity:0.8}
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:28px;
+  padding:0 clamp(16px,3vw,40px);height:64px;background:rgba(229,228,224,.9);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-right:auto}
+.brand-mark{display:grid;place-items:center;width:32px;height:32px;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em}
+.brand-txt b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.brand-txt em{display:block;font-family:var(--mono);font-style:normal;font-size:9px;font-weight:400;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);margin-top:2px}
+.nav{display:flex;gap:2px}
+.nav button{background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:10px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);padding:8px 12px;position:relative;transition:color .15s}
+.nav button:hover{color:var(--ink)}
+.nav button.on{color:var(--ink)}
+.nav button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--signal)}
+.hire{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-family:var(--mono);
+  font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--rule);
+  padding:8px 13px;transition:border-color .15s,background .15s}
+.hire:hover{border-color:var(--ink);background:var(--card)}
+.hire i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:block;
+  box-shadow:0 0 0 0 rgba(45,122,88,.5);animation:p 2.4s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(45,122,88,.45)}70%{box-shadow:0 0 0 7px rgba(45,122,88,0)}100%{box-shadow:0 0 0 0 rgba(45,122,88,0)}}
 
-.rfoot{padding:1rem 2rem;display:flex;gap:2rem;flex-wrap:wrap;align-items:center;background:rgba(0,0,0,0.22);border-top:1px solid var(--border)}
-.rfoot-item{font-family:'Space Mono',monospace;font-size:9px;color:var(--text-muted);display:flex;gap:0.5rem;align-items:center}
-.rfoot-item span:last-child{color:var(--text-mid)}
-.rfoot-item a{color:var(--accent);text-decoration:none;transition:opacity 0.15s;font-size:9px}
-.rfoot-item a:hover{opacity:0.7}
+main{flex:1}
+.view{display:none}
+.view.on{display:block}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
 
-/* NOTE */
-.note{background:var(--accent-glow);border:1px solid rgba(0,229,176,0.15);border-radius:4px;padding:0.8rem 1rem;margin-top:1rem}
-.note p{font-size:0.78rem;font-weight:300;color:var(--text-muted);line-height:1.65}
-.note strong{font-family:'Space Mono',monospace;font-size:9px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase}
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);
+  align-items:center;padding:clamp(40px,6vh,80px) 0 clamp(32px,5vh,56px)}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow span{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.eyebrow hr{flex:1;border:0;border-top:1px solid var(--rule)}
+h1{font-size:clamp(42px,7.2vw,92px);font-weight:900;line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--signal)}
+.lede{margin-top:24px;max-width:48ch;font-size:16.5px;line-height:1.62;color:var(--ink2)}
+.lede b{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin-top:34px}
+.stat{background:var(--paper);padding:14px 14px 13px}
+.stat b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stat span{display:block;font-family:var(--mono);font-size:8.5px;font-weight:400;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink3);margin-top:7px;line-height:1.45}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10px;font-weight:500;
+  letter-spacing:.13em;text-transform:uppercase;padding:13px 19px;transition:background .15s,color .15s}
+.btn:hover{background:var(--signal);border-color:var(--signal)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{background:none;border-color:var(--ink);color:var(--ink)}
 
-/* SCANLINE */
-body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.01) 2px,rgba(0,0,0,0.01) 4px);pointer-events:none;z-index:9999}
+/* ---------- annotated frame ---------- */
+.frame{position:relative;border:1px solid var(--rule);background:var(--card);padding:13px}
+.scene{position:relative;aspect-ratio:16/10;background:#0b0d10;overflow:hidden}
+.sky{position:absolute;inset:0 0 42% 0;background:linear-gradient(180deg,#101723 0%,#1b2534 60%,#2d3140 100%)}
+.horizon{position:absolute;left:0;right:0;top:58%;height:1px;background:rgba(190,205,225,.22)}
+.floor{position:absolute;inset:58% 0 0 0;background:linear-gradient(180deg,#171a1f,#0b0d10)}
+.floor::after{content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(255,255,255,.028) 22px 23px)}
+.silo{position:absolute;bottom:42%;background:#0e1115;border:1px solid rgba(180,200,225,.1)}
+.s1{left:9%;width:7%;height:16%}.s2{left:19%;width:4.5%;height:25%}.s3{right:14%;width:9%;height:12%}
+.glow{position:absolute;left:62%;top:30%;width:84px;height:84px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,196,110,.3),transparent 68%)}
+.cross{position:absolute;left:50%;top:50%;width:19px;height:19px;transform:translate(-50%,-50%);opacity:.65}
+.cross::before,.cross::after{content:"";position:absolute;background:rgba(220,235,255,.65)}
+.cross::before{left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%)}
+.cross::after{top:50%;left:0;right:0;height:1px;transform:translateY(-50%)}
+.hud{position:absolute;font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(214,229,250,.5)}
+.hud-tl{left:15px;top:14px}.hud-tr{right:15px;top:14px}.hud-bl{left:15px;bottom:16px}
+.hud-bl b{color:rgba(214,229,250,.8);font-weight:500}
+.readout{position:absolute;right:32px;bottom:20px;text-align:right}
+.ro-l{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(214,229,250,.45);margin-bottom:3px}
+.ro-box{position:relative;display:inline-block}
+.ro-v{display:block;font-family:var(--mono);font-size:clamp(13px,1.5vw,18px);font-weight:600;
+  color:#ffd98a;letter-spacing:-.01em;white-space:nowrap}
+.ro-v i{font-style:normal;color:rgba(214,229,250,.45);font-weight:300}
+/* annotation layer */
+.ann{opacity:0;transition:opacity .28s ease}
+.frame.on .ann{opacity:1}
+.ring{display:block;position:absolute;inset:-7px -13px -6px -13px;border:2px solid var(--signal);
+  border-radius:46%/52%;transform:rotate(-1.6deg)}
+.conn{display:block;position:absolute;right:30px;bottom:100%;width:1.5px;height:40px;background:var(--signal);margin-bottom:11px}
+.tag{position:absolute;right:16px;bottom:100%;margin-bottom:47px;background:var(--signal);color:#fff;
+  padding:6px 9px;text-align:left;white-space:nowrap}
+.tag b{display:block;font-family:var(--mono);font-size:8px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tag span{display:block;font-family:var(--mono);font-size:8px;font-weight:300;letter-spacing:.06em;opacity:.92;margin-top:2px}
+.mk{position:absolute;width:13px;height:13px;border:0 solid var(--signal)}
+.mk.tl{left:5px;top:5px;border-left-width:1.5px;border-top-width:1.5px}
+.mk.tr{right:5px;top:5px;border-right-width:1.5px;border-top-width:1.5px}
+.mk.bl{left:5px;bottom:5px;border-left-width:1.5px;border-bottom-width:1.5px}
+.mk.br{right:5px;bottom:5px;border-right-width:1.5px;border-bottom-width:1.5px}
+.stamp{position:absolute;left:15px;top:34px;font-family:var(--mono);font-size:7.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--signal);background:rgba(11,13,16,.75);padding:3px 6px}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:11px;flex-wrap:wrap}
+.switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-family:var(--mono);font-size:9.5px;
+  font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);user-select:none}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.track{position:relative;width:34px;height:18px;border:1px solid var(--rule);background:var(--paper);transition:.2s}
+.knob{position:absolute;top:2px;left:2px;width:12px;height:12px;background:var(--ink3);transition:.2s}
+.switch input:checked+.track{border-color:var(--signal);background:rgba(214,69,63,.1)}
+.switch input:checked+.track .knob{left:18px;background:var(--signal)}
+.switch input:focus-visible+.track{outline:2px solid var(--ink);outline-offset:2px}
+.cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 
-@media(max-width:1200px){
-  nav{padding:0 2rem}
-  .inner{padding-left:2rem;padding-right:2rem}
-  .about-layout{grid-template-columns:1fr;gap:3rem}
-  .skills-grid{grid-template-columns:repeat(2,1fr)}
-  .games-grid{grid-template-columns:repeat(2,1fr)}
-  .reports{grid-template-columns:1fr}
-  .r2col{grid-template-columns:1fr}
-  .rcol{border-right:none;border-bottom:1px solid var(--border)}
-  .rcol:last-child{border-bottom:none}
+/* ---------- strip ---------- */
+.strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--card2);overflow:hidden}
+.strip-in{display:flex;gap:40px;padding:11px 0;white-space:nowrap;font-family:var(--mono);font-size:9.5px;
+  font-weight:400;letter-spacing:.17em;text-transform:uppercase;color:var(--ink2);animation:slide 42s linear infinite}
+.strip-in span{display:flex;align-items:center;gap:40px}
+.strip-in i{font-style:normal;color:var(--signal)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- work ---------- */
+.work{display:grid;grid-template-columns:minmax(300px,374px) minmax(0,1fr);min-height:calc(100vh - 64px)}
+.index{border-right:1px solid var(--rule);display:flex;flex-direction:column;background:var(--card)}
+.index-head{padding:26px clamp(16px,2vw,26px) 16px;border-bottom:1px solid var(--rule)}
+.index-head h2{font-size:26px;font-weight:800;letter-spacing:-.025em;text-transform:uppercase;line-height:1}
+.index-head p{font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink3);margin-top:9px}
+.index-head p b{color:var(--ink);font-weight:600}
+.filters{margin-top:16px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
+.frow>.lbl{width:100%;margin-bottom:1px;font-size:8px}
+.chip{cursor:pointer;border:1px solid var(--rule);background:none;color:var(--ink2);font-family:var(--mono);
+  font-size:8.5px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;padding:5px 8px;transition:.14s}
+.chip:hover{border-color:var(--ink3);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.list{list-style:none;overflow-y:auto;flex:1}
+.grp{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px clamp(16px,2vw,26px) 7px;
+  font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.grp span{font-weight:300;color:var(--ink3);letter-spacing:.1em}
+.row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:11px;align-items:center;cursor:pointer;
+  padding:10px clamp(16px,2vw,26px);border-left:2px solid transparent;transition:background .12s}
+.row:hover{background:var(--card2)}
+.row.sel{background:var(--paper);border-left-color:var(--signal)}
+.row-n{font-family:var(--mono);font-size:9px;font-weight:400;color:var(--ink3)}
+.row.sel .row-n{color:var(--signal);font-weight:600}
+.row-t{display:block;font-size:13.5px;font-weight:500;letter-spacing:-.008em;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-s{display:block;font-family:var(--mono);font-size:8px;font-weight:300;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink3);margin-top:3px}
+.row-b{font-family:var(--mono);font-size:7.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 5px;border:1px solid;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:11px clamp(16px,2vw,26px);border-top:1px solid var(--rule);
+  font-family:var(--mono);font-size:8px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);background:var(--card2)}
+.legend kbd{font-family:var(--mono);background:var(--paper);border:1px solid var(--rule);padding:1px 4px;
+  font-size:8px;color:var(--ink2);margin-right:4px}
+
+/* severity colours */
+.s-critical{color:var(--sev-critical);border-color:var(--sev-critical)}
+.s-major{color:var(--sev-major);border-color:var(--sev-major)}
+.s-minor{color:var(--sev-minor);border-color:var(--sev-minor)}
+.s-trivial{color:var(--sev-trivial);border-color:var(--sev-trivial)}
+.s-feedback{color:var(--sev-feedback);border-color:var(--sev-feedback);border-style:dashed}
+
+/* ---------- detail ---------- */
+.detail{overflow-y:auto;max-height:calc(100vh - 64px)}
+.dt{padding:clamp(22px,3.4vw,46px) clamp(18px,3.4vw,56px) 72px;max-width:860px}
+.back{display:none;align-items:center;gap:7px;background:none;border:0;cursor:pointer;font-family:var(--mono);
+  font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:18px;padding:0}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.crumb b{color:var(--ink);font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 14px}
+.bdg{font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 8px;border:1px solid}
+.bdg.kind{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.bdg.kind.fb{background:var(--sev-feedback);border-color:var(--sev-feedback)}
+.bdg.cat{color:var(--ink2);border-color:var(--rule)}
+.bdg.tag{color:var(--ink3);border-color:var(--rule2);font-weight:400}
+.dt h3{font-size:clamp(23px,2.9vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.027em;margin-bottom:22px}
+.blk{margin-top:26px}
+.blk>.lbl{display:block;margin-bottom:9px}
+.blk p{font-size:15.5px;line-height:1.66;color:var(--ink2);max-width:66ch}
+.ea{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:26px}
+.ea>div{background:var(--card);padding:16px 17px}
+.ea .lbl{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.ea .lbl i{width:7px;height:7px;display:block;font-style:normal}
+.ea .e .lbl{color:var(--ok)} .ea .e .lbl i{background:var(--ok)}
+.ea .a .lbl{color:var(--signal)} .ea .a .lbl i{background:var(--signal)}
+.ea p{font-size:14.5px;line-height:1.6;color:var(--ink)}
+.ea .a{background:#f6edec}
+.ea.flash .a{animation:fl 1.1s ease}
+@keyframes fl{0%,100%{background:#f6edec}35%{background:#f0d6d4}}
+.steps{list-style:none;counter-reset:s;margin-top:4px;border-top:1px solid var(--rule2)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:11px 8px;
+  border-bottom:1px solid var(--rule2);font-size:14.5px;line-height:1.55;color:var(--ink2);transition:background .18s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:9.5px;font-weight:500;
+  color:var(--ink3);padding-top:4px;letter-spacing:.06em}
+.steps li.hot{background:#f6edec;color:var(--ink)}
+.steps li.hot::before{color:var(--signal);font-weight:600}
+.runbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;flex-wrap:wrap}
+.run{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:none;border:1px solid var(--rule);
+  color:var(--ink2);font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:.13em;
+  text-transform:uppercase;padding:6px 10px;transition:.14s}
+.run:hover{border-color:var(--signal);color:var(--signal)}
+.run[disabled]{opacity:.45;cursor:default;border-color:var(--rule)}
+.run i{width:0;height:0;border-left:6px solid currentColor;border-top:4px solid transparent;
+  border-bottom:4px solid transparent;font-style:normal;display:block}
+.note{margin-top:22px;border-left:2px solid var(--ink3);background:var(--card);padding:13px 16px}
+.note p{font-size:14px;line-height:1.6;color:var(--ink2)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin-top:30px}
+.meta>div{background:var(--card);padding:13px 15px}
+.meta b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.ev{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.ev a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;border:1px solid var(--rule);
+  color:var(--ink);font-family:var(--mono);font-size:8.5px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;padding:7px 10px;transition:.14s;background:var(--card)}
+.ev a:hover{border-color:var(--signal);color:var(--signal)}
+.ev a::after{content:"↗";opacity:.55}
+.nextbar{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--rule)}
+.nextbar button{background:none;border:0;cursor:pointer;font-family:var(--mono);font-size:9px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink2);padding:6px 0;text-align:left;max-width:46%}
+.nextbar button:hover{color:var(--signal)}
+.nextbar button:disabled{opacity:.3;cursor:default}
+.nextbar b{display:block;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:-.01em;
+  text-transform:none;color:inherit;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextbar .r{text-align:right}
+
+/* ---------- about / skills ---------- */
+.pg{padding:clamp(34px,5vh,64px) 0 86px}
+.pg-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:38px}
+.pg-h h2{font-size:clamp(34px,5.4vw,62px);font-weight:900;letter-spacing:-.035em;text-transform:uppercase;line-height:.92}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(26px,4vw,62px);align-items:start}
+.prose p{font-size:16.5px;line-height:1.72;color:var(--ink2);margin-bottom:17px;max-width:60ch}
+.prose p b{color:var(--ink);font-weight:600}
+.prose p:first-child{font-size:20px;line-height:1.55;color:var(--ink);font-weight:500;letter-spacing:-.012em}
+.facts{border:1px solid var(--rule);background:var(--card)}
+.fact{padding:15px 17px;border-bottom:1px solid var(--rule)}
+.fact:last-child{border-bottom:0}
+.fact b{display:block;font-size:14.5px;font-weight:600;margin-top:7px;letter-spacing:-.008em}
+.fact span{display:block;font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.grid4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);
+  border:1px solid var(--rule)}
+.cell{background:var(--card);padding:19px 20px 21px}
+.cell h4{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink);padding-bottom:11px;margin-bottom:13px;border-bottom:1px solid var(--rule2)}
+.cell ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.cell li{font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.05em;color:var(--ink2);
+  border:1px solid var(--rule2);padding:5px 8px;background:var(--paper)}
+.cell li.hi{border-color:var(--ink);color:var(--ink);font-weight:500}
+.dist{margin-top:46px;border:1px solid var(--rule);padding:20px 22px 22px;background:var(--card)}
+.bar{display:flex;height:11px;margin:15px 0 13px;gap:1px}
+.bar i{display:block;font-style:normal}
+.bar .f{background:var(--ink)} .bar .l{background:var(--sev-minor)} .bar .au{background:var(--signal)}
+.key{display:flex;flex-wrap:wrap;gap:20px}
+.key div{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink2)}
+.key i{width:9px;height:9px;display:block;font-style:normal}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
+.ft{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding:30px 0 26px}
+.ft h5{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.028em;text-transform:uppercase;line-height:1}
+.ft-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.ft-links a{text-decoration:none;color:var(--ink);font-family:var(--mono);font-size:9px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--rule);padding:8px 11px;
+  background:var(--paper);transition:.14s}
+.ft-links a:hover{border-color:var(--signal);color:var(--signal)}
+.ft-meta{font-family:var(--mono);font-size:8.5px;line-height:2;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink3);text-align:right}
+
+@media(max-width:1040px){
+  .hero{grid-template-columns:1fr;gap:34px}
+  .cols{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:700px){
-  nav{padding:0 1.25rem}
-  .nav-links{gap:1.25rem}
-  .inner{padding-left:1.25rem;padding-right:1.25rem}
-  .games-grid{grid-template-columns:1fr}
-  h1{font-size:3.5rem}
+@media(max-width:700px){ .grid4{grid-template-columns:1fr} }
+@media(max-width:860px){
+  .top{gap:12px;height:58px}
+  .brand-txt{display:none}
+  .nav button{padding:8px 8px;font-size:9px}
+  .hire span{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .work{grid-template-columns:1fr;min-height:0}
+  .index{border-right:0}
+  .detail{max-height:none}
+  .back{display:inline-flex}
+  .work.open .index{display:none}
+  .work:not(.open) .detail{display:none}
+  .ea{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+<div class="grain"></div>
 
-<nav>
-  <div class="nav-logo" onclick="goHome()">FL // QA</div>
-  <div class="nav-links">
-    <button onclick="showPage('about')" id="nav-about">About</button>
-    <button onclick="showPage('portfolio')" id="nav-portfolio">Portfolio</button>
-    <button onclick="showPage('skills')" id="nav-skills">Skills</button>
-  </div>
-</nav>
+<header class="top">
+  <a class="brand" href="#" data-nav="home">
+    <span class="brand-mark">FL</span>
+    <span class="brand-txt"><b>Fabrizio L'Aprea</b><em>Game QA Tester — FQA · LQA · Audio</em></span>
+  </a>
+  <nav class="nav">
+    <button data-nav="home" class="on">Home</button>
+    <button data-nav="work">Bug Index</button>
+    <button data-nav="about">About</button>
+    <button data-nav="skills">Skills</button>
+  </nav>
+  <a class="hire" href="mailto:fabriziolaprea@gmail.com"><i></i><span>Available · Remote</span></a>
+</header>
 
-<!-- HOME -->
-<div class="page active" id="page-home">
-  <div class="inner">
-    <div class="eyebrow">Game QA Tester — Functional &amp; Localization (IT native) · Audio</div>
-    <h1>Fabrizio<br>L'Aprea</h1>
-    <p class="hero-desc">Methodical game tester with formal QA training and 20+ years of gaming across every major PlayStation generation. Core focus: functional testing and structured bug documentation. Native Italian speaker for Localization QA — with a trained ear from two decades of audio production for Audio QA.</p>
-    <div class="hero-stats">
-      <div><div class="stat-num">9</div><div class="stat-label">Bugs Documented</div></div>
-      <div><div class="stat-num">5</div><div class="stat-label">Games Tested</div></div>
-      <div><div class="stat-num">3</div><div class="stat-label">Platforms</div></div>
-      <div><div class="stat-num">100%</div><div class="stat-label">Avg Repro Rate</div></div>
-    </div>
-    <div class="hero-actions">
-      <button class="btn btn-primary" onclick="showPage('portfolio')">View Portfolio</button>
-      <button class="btn btn-outline" onclick="showPage('about')">About Me</button>
-    </div>
-    <div class="hero-foot">
-      <span>Naples, Italy &nbsp;·&nbsp; Available Remote &nbsp;·&nbsp; fabriziolaprea@gmail.com</span>
-      <a href="https://bit.ly/v2-portfolio" target="_blank">Full Spreadsheet ↗</a>
-    </div>
-  </div>
-</div>
+<main>
 
-<!-- ABOUT -->
-<div class="page" id="page-about">
-  <div class="inner page-inner">
-    <div class="page-eyebrow">About</div>
-    <h2>Background</h2>
-    <p class="page-lead">Two decades of gaming combined with a trained audio ear — applied to systematic bug finding.</p>
-    <div class="about-layout">
-      <div class="about-copy">
-        <p>I approach QA testing the same way I approach music production: with <strong>systematic attention to detail</strong>, pattern recognition, and a deep understanding of what a flawless experience should feel like — and what breaks it.</p>
-        <p>My background includes over <strong>20 years of DJ and music production activity</strong>, which directly translates to Audio QA competency. Trained ear for sound design, mix balance, volume inconsistencies and audio anomalies in gaming contexts. Releases under the alias <strong>Micro-Ice</strong> on Biometric Audio.</p>
-        <p>Completed a <strong>QA Testing course at Digital Bros Game Academy</strong> and have been independently playtesting and documenting bugs across Android, PS5, and PC platforms since 2024.</p>
-        <p>Open to <strong>remote and part-time opportunities</strong> in game testing and Audio QA across Europe.</p>
+<!-- ============ HOME ============ -->
+<section class="view on" id="v-home">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span>Portfolio 2026</span><hr><span>Naples, Italy · Remote</span></div>
+        <h1>I find<br>what shipped<br><em>broken.</em></h1>
+        <p class="lede">Game QA tester with formal training and twenty years on every PlayStation generation.
+          <b>Nine documented bugs across five titles and three platforms</b> — six of them in shipped retail builds,
+          every one with reproduction steps, severity, category and video or screenshot evidence.
+          Core focus functional testing; native Italian for localization; a trained ear from two decades of
+          music production for audio.</p>
+        <div class="stats">
+          <div class="stat"><b>9</b><span>Bugs<br>documented</span></div>
+          <div class="stat"><b>5</b><span>Titles<br>tested</span></div>
+          <div class="stat"><b>3</b><span>Platforms<br>PS5 · PC · Android</span></div>
+          <div class="stat"><b>13</b><span>Evidence files<br>clips &amp; screenshots</span></div>
+        </div>
+        <div class="cta">
+          <button class="btn" data-nav="work">Open the bug index →</button>
+          <a class="btn ghost" href="https://bit.ly/v2-portfolio" target="_blank" rel="noopener">Full spreadsheet ↗</a>
+        </div>
       </div>
-      <div class="about-cards">
-        <div class="acard"><div class="acard-label">Location</div><div class="acard-val">Naples, Italy</div><div class="acard-sub">Available: Remote · Hybrid (Europe)</div></div>
-        <div class="acard"><div class="acard-label">Education</div><div class="acard-val">QA Tester Course</div><div class="acard-sub">Digital Bros Game Academy · Feb–Apr 2025</div></div>
-        <div class="acard"><div class="acard-label">Languages</div><div class="acard-val">Italian (Native) · English (C1)</div><div class="acard-sub">Localization testing capable</div></div>
-        <div class="acard"><div class="acard-label">Audio Background</div><div class="acard-val">DJ &amp; Music Producer</div><div class="acard-sub">20+ years · Releases as Micro-Ice on Biometric Audio</div></div>
-        <div class="acard"><div class="acard-label">Contact</div><div class="acard-val">fabriziolaprea@gmail.com</div><div class="acard-sub">+39 346 857 3095</div></div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- SKILLS -->
-<div class="page" id="page-skills">
-  <div class="inner page-inner">
-    <div class="page-eyebrow">Skills</div>
-    <h2>Technical Profile</h2>
-    <p class="page-lead">Core competencies built through coursework and independent testing practice.</p>
-    <div class="skills-grid">
-      <div class="sgroup"><div class="sgroup-title">Testing Methods</div><div class="stags"><span class="stag">Functional</span><span class="stag">Regression</span><span class="stag">Exploratory</span><span class="stag">Localization QA</span><span class="stag">Audio QA</span></div></div>
-      <div class="sgroup"><div class="sgroup-title">Tools</div><div class="stags"><span class="stag">JIRA</span><span class="stag">Google Sheets</span><span class="stag">Bug Tracking</span><span class="stag">Screen Capture</span><span class="stag">Clip Recording</span></div></div>
-      <div class="sgroup"><div class="sgroup-title">Platforms</div><div class="stags"><span class="stag">PlayStation 5</span><span class="stag">PC / Steam</span><span class="stag">Android</span></div></div>
-      <div class="sgroup"><div class="sgroup-title">Audio QA</div><div class="stags"><span class="stag">Sound Anomalies</span><span class="stag">Mix Balance</span><span class="stag">Audio Sync</span><span class="stag">Voice Lines</span><span class="stag">Ambient Audio</span></div></div>
-      <div class="sgroup"><div class="sgroup-title">Documentation</div><div class="stags"><span class="stag">Bug Reports</span><span class="stag">Test Cases</span><span class="stag">Repro Steps</span><span class="stag">Severity Rating</span><span class="stag">Video Evidence</span></div></div>
-      <div class="sgroup"><div class="sgroup-title">Soft Skills</div><div class="stags"><span class="stag">Attention to Detail</span><span class="stag">Pattern Recognition</span><span class="stag">Team Collaboration</span><span class="stag">Adaptable</span></div></div>
-    </div>
-  </div>
-</div>
-
-<!-- PORTFOLIO INDEX -->
-<div class="page" id="page-portfolio">
-  <div class="inner page-inner">
-    <div class="page-eyebrow">Portfolio</div>
-    <h2>Games Tested</h2>
-    <p class="page-lead">5 games across 3 platforms. Click a title to view the full bug report.</p>
-    <div class="legend">SEVERITY&nbsp; Critical · Major · Minor · Trivial &nbsp;&nbsp;·&nbsp;&nbsp; CATEGORY&nbsp; Functional · Visual · Audio · Localization &nbsp;&nbsp;·&nbsp;&nbsp; FEEDBACK = design observation, no severity</div>
-    <div class="games-grid">
-
-      <div class="gcard" onclick="showGame('destara')">
-        <div class="gcard-top"><div><div class="gcard-name">Destara</div><div class="gcard-meta">Android · Sep 2025 · 14 days</div></div><div class="plat">Android</div></div>
-        <div class="gcard-body">
-          <div class="gcard-type">Collaborative playtesting · 15 testers + 2 devs</div>
-          <div class="bug-lines">
-            <div class="bug-line"><div class="dot QM"></div>Names censored on name entry screen</div>
-            <div class="bug-line"><div class="dot Qm"></div>Text error in "Superstition" tutorial</div>
-            <div class="bug-line"><div class="dot F"></div>"Waiting" ability shows no damage change</div>
-            <div class="bug-line"><div class="dot F"></div>Damage pop-ups disappear too quickly</div>
+      <figure class="frame on" id="frame">
+        <div class="scene">
+          <div class="sky"></div><div class="glow"></div><div class="horizon"></div><div class="floor"></div>
+          <div class="silo s1"></div><div class="silo s2"></div><div class="silo s3"></div>
+          <div class="cross"></div>
+          <div class="hud hud-tl">Mission · Eradicate</div>
+          <div class="hud hud-tr">Helldivers 2 · PS5</div>
+          <div class="hud hud-bl">Stratagems <b>4</b></div>
+          <div class="readout">
+            <span class="ro-l">Grenades</span>
+            <span class="ro-box">
+              <span class="ro-v">4,294,967,279 <i>/ 4</i></span>
+              <span class="ring ann"></span>
+              <span class="conn ann"></span>
+              <span class="tag ann"><b>Bug 02 · Major · Functional</b><span>uint32 underflow — 2³²−17</span></span>
+            </span>
           </div>
+          <div class="mk tl ann"></div><div class="mk tr ann"></div>
+          <div class="mk bl ann"></div><div class="mk br ann"></div>
+          <div class="stamp ann">Repro 100% · evidence attached</div>
         </div>
-        <div class="gcard-foot"><div class="gcard-count">2 Bugs · 2 Feedback · Minor</div><div class="gcard-cta">View Report →</div></div>
-      </div>
-
-      <div class="gcard" onclick="showGame('marvel')">
-        <div class="gcard-top"><div><div class="gcard-name">Marvel Tōkon: Fighting Souls</div><div class="gcard-meta">PS5 · Dec 2025 · 3 days</div></div><div class="plat">PS5</div></div>
-        <div class="gcard-body">
-          <div class="gcard-type">Official PlayStation closed beta</div>
-          <div class="bug-lines">
-            <div class="bug-line"><div class="dot Qm"></div>Audio preview missing for SE &amp; Ambient volume</div>
-          </div>
-        </div>
-        <div class="gcard-foot"><div class="gcard-count">1 Bug · Minor · Audio</div><div class="gcard-cta">View Report →</div></div>
-      </div>
-
-      <div class="gcard" onclick="showGame('forever')">
-        <div class="gcard-top"><div><div class="gcard-name">Forever Skies</div><div class="gcard-meta">PC · 2026 · v1.2.2 Build #43949</div></div><div class="plat">PC</div></div>
-        <div class="gcard-body">
-          <div class="gcard-type">Independent retail playtesting</div>
-          <div class="bug-lines">
-            <div class="bug-line"><div class="dot M"></div>Infinite water refill exploit via Old Canned Water</div>
-            <div class="bug-line"><div class="dot Qm"></div>Italian localization error in Wasteland Tower</div>
-          </div>
-        </div>
-        <div class="gcard-foot"><div class="gcard-count">2 Bugs · Major – Minor</div><div class="gcard-cta">View Report →</div></div>
-      </div>
-
-      <div class="gcard" onclick="showGame('arc')">
-        <div class="gcard-top"><div><div class="gcard-name">ARC Raiders</div><div class="gcard-meta">PC · 2026 · Build ID 22727655</div></div><div class="plat">PC</div></div>
-        <div class="gcard-body">
-          <div class="gcard-type">Independent retail playtesting</div>
-          <div class="bug-lines">
-            <div class="bug-line"><div class="dot QM"></div>Quest "Serata Film" active on wrong maps</div>
-            <div class="bug-line"><div class="dot Qm"></div>Apollo voice line triggers on wrong maps</div>
-            <div class="bug-line"><div class="dot M"></div>Queen's ground slam penetrates bunker ceiling</div>
-          </div>
-        </div>
-        <div class="gcard-foot"><div class="gcard-count">3 Bugs · Major – Minor</div><div class="gcard-cta">View Report →</div></div>
-      </div>
-
-      <div class="gcard" onclick="showGame('helldivers')">
-        <div class="gcard-top"><div><div class="gcard-name">Helldivers 2</div><div class="gcard-meta">PS5 · 2024 · Independent</div></div><div class="plat">PS5</div></div>
-        <div class="gcard-body">
-          <div class="gcard-type">Independent retail playtesting</div>
-          <div class="bug-lines">
-            <div class="bug-line"><div class="dot M"></div>Grenade counter integer overflow — 4,294,967,279/4</div>
-          </div>
-        </div>
-        <div class="gcard-foot"><div class="gcard-count">1 Bug · Major · Functional</div><div class="gcard-cta">View Report →</div></div>
-      </div>
-
+        <figcaption>
+          <label class="switch"><input type="checkbox" id="annoT" checked><span class="track"><span class="knob"></span></span>Annotations</label>
+          <span class="cap">Same frame. Player's eye / tester's eye.</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
-</div>
 
-<!-- DESTARA DETAIL -->
-<div class="page" id="page-destara">
-  <div class="inner page-inner">
-    <button class="back-btn" onclick="showPage('portfolio')">← Back to Portfolio</button>
-    <div class="detail-header">
-      <div class="page-eyebrow">Report</div>
-      <h2>Destara</h2>
-      <div class="meta-row"><span class="meta-pill">Android</span><span class="meta-pill">Sep 2025 · 14 days</span><span class="meta-pill">Collaborative Playtesting</span><span class="meta-pill">2 Bugs · 2 Feedback</span></div>
-      <p class="detail-context">Voluntary playtesting. Collaborated with a team of 15 Italian testers and 2 developers, reporting bugs and feedback via shared Google Sheets.</p>
-    </div>
-    <div class="reports">
+  <div class="strip"><div class="strip-in" id="strip"></div></div>
 
-      <div class="rcard sev-m">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Functional</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][Text] Some names are censored on the name entry screen</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Text]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">By entering some common names, the censorship filter replaces the text with asterisks, making it impossible to use that name. In some cases, the same name is accepted if completed with the keyboard hint, while typing it manually censors it.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">The player should be able to write their own name in Italian without any problems.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The censorship filter replaces the text with asterisks, even if the name is legitimate.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Start the game</span></li><li><span class="step-n">2</span><span class="step-text">Start a new game and skip tutorial</span></li><li><span class="step-n">3</span><span class="step-text">Proceed to the name entry screen</span></li><li><span class="step-n">4</span><span class="step-text">Try entering: 'Mario' → replaced with *****. 'Francesco' → at letter C, 'Franc' is censored. With keyboard suggestion the name is accepted correctly.</span></li></ol></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Attachments</span><span>—</span></div></div>
-      </div>
-
-      <div class="rcard sev-m">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Localization</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][Text] Small text error during the "Superstition" Tutorial</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Text]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">During the "Superstition" tutorial the text incorrectly reads: "potrai avere incontrare".</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">"...potrai incontrare personaggi e nemici completamente diversi!"</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">"...potrai avere incontrare personaggi e nemici completamente diversi!"</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Reach the 'Superstition' tutorial section and read the on-screen text</span></li></ol></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Screenshot</span><a href="https://drive.google.com/file/d/1vM1DyklSuJek9-l5Ky9S8ykrRnER3TQc/view" target="_blank">View ↗</a></div></div>
-      </div>
-
-      <div class="fb-divider">Design Feedback — observations for the dev team · no severity assigned</div>
-      <div class="rcard sev-F">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Feedback</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UX][Game Logic] "Hunter" ability "Waiting" shows no noticeable damage change</div><div class="rtags"><span class="rtag">[UX]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">The "Hunter" skill "Waiting", which should increase strength and dexterity by 20–30–40%, doesn't show a noticeable impact on damage dealt (still 164 with "Sword"). May indicate a bug or undocumented design choice. Flagged for developer review.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Visible damage increase after activation.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">Damage remains unchanged (164).</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Activate the 'Waiting' skill → observe damage output before and after</span></li></ol></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Attachments</span><span>—</span></div></div>
-      </div>
-
-      <div class="rcard sev-F">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Feedback</span><span class="badge b-plat">Android</span></div><div><div class="rsummary">[UI][UX] Damage pop-ups remain visible too briefly on screen</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[UX]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">The pop-up showing damage dealt/received appears correctly, but remains visible for a very short time.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Pop-up visible long enough for the player to read.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">Pop-up disappears almost instantly.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Engage in combat → observe damage pop-up duration</span></li></ol></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Attachments</span><span>—</span></div></div>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- MARVEL DETAIL -->
-<div class="page" id="page-marvel">
-  <div class="inner page-inner">
-    <button class="back-btn" onclick="showPage('portfolio')">← Back to Portfolio</button>
-    <div class="detail-header">
-      <div class="page-eyebrow">Report</div>
-      <h2>Marvel Tōkon: Fighting Souls</h2>
-      <div class="meta-row"><span class="meta-pill">PS5</span><span class="meta-pill">05/12/2025 – 08/12/2025</span><span class="meta-pill">Official PlayStation Beta</span><span class="meta-pill">1 Bug</span></div>
-      <p class="detail-context">Voluntary playtesting for PlayStation. Closed beta period: 3 days.</p>
-    </div>
-    <div class="reports">
-      <div class="rcard sev-Qm rcard-full">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Audio</span><span class="badge b-plat">PS5</span></div><div><div class="rsummary">[UI][Audio] Preview function not triggered for most volume categories</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Audio]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">In "Audio Settings", pressing Square is intended to trigger an audio preview for each volume category. However, the preview is only played for Voice volume.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Pressing Square triggers preview for all volume categories.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">Preview only plays for "Voice Volume". No audio feedback for "SE Volume" and "Ambient Volume".</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Start the game</span></li><li><span class="step-n">2</span><span class="step-text">Enter a match (online/offline)</span></li><li><span class="step-n">3</span><span class="step-text">Press Start → Options</span></li><li><span class="step-n">4</span><span class="step-text">Select "Audio Settings"</span></li><li><span class="step-n">5</span><span class="step-text">Navigate to each volume category</span></li><li><span class="step-n">6</span><span class="step-text">Press Square → observe missing audio feedback for SE and Ambient Volume</span></li></ol></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Clip</span><a href="https://drive.google.com/file/d/1ujtM4gigH225WcBdek9m8PwTop5xmuD-/view" target="_blank">View ↗</a></div></div>
+  <div class="wrap">
+    <div class="pg" style="padding-bottom:70px">
+      <div class="pg-h"><h2>What I actually do</h2><span class="lbl">Method</span></div>
+      <div class="grid4">
+        <div class="cell"><h4>01 — Reproduce</h4><p style="font-size:14.5px;line-height:1.62;color:var(--ink2)">
+          A bug nobody can reproduce is a bug nobody fixes. I isolate the exact sequence, then run it again until
+          I know the rate — 100% when it is deterministic, and I say <b>~57%</b> when it is not.</p></div>
+        <div class="cell"><h4>02 — Classify</h4><p style="font-size:14.5px;line-height:1.62;color:var(--ink2)">
+          Two axes, never fused: <b>severity</b> (Critical / Major / Minor / Trivial) and <b>category</b>
+          (Functional / Visual / Audio / Localization). A design observation is feedback, and carries no severity.</p></div>
+        <div class="cell"><h4>03 — Evidence</h4><p style="font-size:14.5px;line-height:1.62;color:var(--ink2)">
+          Thirteen clips and screenshots across nine bugs. Expected against actual, written so a developer
+          who has never seen the build can act on it without asking me a single question.</p></div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- FOREVER SKIES DETAIL -->
-<div class="page" id="page-forever">
-  <div class="inner page-inner">
-    <button class="back-btn" onclick="showPage('portfolio')">← Back to Portfolio</button>
-    <div class="detail-header">
-      <div class="page-eyebrow">Report</div>
-      <h2>Forever Skies</h2>
-      <div class="meta-row"><span class="meta-pill">PC / Steam</span><span class="meta-pill">2026</span><span class="meta-pill">Version 1.2.2 · Build #43949</span><span class="meta-pill">2 Bugs</span></div>
-      <p class="detail-context">Independent retail playtesting.</p>
+<!-- ============ WORK ============ -->
+<section class="view" id="v-work">
+  <div class="work" id="work">
+    <aside class="index">
+      <div class="index-head">
+        <h2>Bug index</h2>
+        <p><b id="cnt">11</b> entries shown · 9 bugs · 2 design feedback</p>
+        <div class="filters" id="filters"></div>
+      </div>
+      <ol class="list" id="list"></ol>
+      <div class="legend">
+        <span><kbd>↑</kbd><kbd>↓</kbd>Navigate</span>
+        <span><kbd>⏎</kbd>Open</span>
+        <span><kbd>esc</kbd>Back</span>
+      </div>
+    </aside>
+    <article class="detail" id="detail"></article>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="v-about">
+  <div class="wrap"><div class="pg">
+    <div class="pg-h"><h2>About</h2><span class="lbl">Naples, Italy · Remote</span></div>
+    <div class="cols">
+      <div class="prose">
+        <p>I test games the way I produce music: by listening for the thing that is one frame, one word or one
+          decibel out of place, then proving it happens on purpose.</p>
+        <p>Twenty years of DJing and music production trained an ear for mix balance, volume inconsistency and
+          sound that fires when it should not. That is not a metaphor for QA, it is the same skill — in ARC Raiders
+          it is what caught a merchant voice line triggering on maps it had no business playing on.
+          Releases under the alias <b>Micro-Ice</b> on Biometric Audio.</p>
+        <p>I completed the <b>QA Tester course at Digital Bros Game Academy</b> and have been independently
+          playtesting and documenting since 2024, across Android, PS5 and PC. Two of the nine bugs are
+          localization finds in Italian text — one of them in a shipped retail build, which is the kind of
+          error that reaches the player because nobody native read it in context.</p>
+        <p>No studio experience yet. What exists instead is a body of work anyone can open, reproduce and check,
+          which is the only part of this that is actually falsifiable.</p>
+        <p>Open to <b>remote and part-time work</b> in functional, localization and audio QA across Europe.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="lbl">Based</span><b>Naples, Italy</b><span>Remote · Hybrid (Schengen)</span></div>
+        <div class="fact"><span class="lbl">Education</span><b>QA Tester Course</b><span>Digital Bros Game Academy · Feb–Apr 2025</span></div>
+        <div class="fact"><span class="lbl">Languages</span><b>Italian native · English C1</b><span>Localization testing EN ⇄ IT</span></div>
+        <div class="fact"><span class="lbl">Audio</span><b>DJ &amp; music producer</b><span>20+ years · Micro-Ice on Biometric Audio</span></div>
+        <div class="fact"><span class="lbl">Contact</span><b>fabriziolaprea@gmail.com</b><span>+39 346 857 3095</span></div>
+      </div>
     </div>
-    <div class="reports">
+  </div></div>
+</section>
 
-      <div class="rcard sev-M">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-cat">Functional</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UX][Game Logic] Full refill achieved by pouring "Old Canned Water" into boiler</div><div class="rtags"><span class="rtag">[UX]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">Pouring "Old Canned Water" into the boiler is blocked by game logic — yet all empty bottles in inventory are filled without consuming the resource. This breaks core survival mechanics.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Action is blocked; nothing happens in the inventory.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">All empty bottles are filled without consuming the Old Canned Water.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Find "Old Canned Water" and approach the boiler</span></li><li><span class="step-n">2</span><span class="step-text">Equip one or more empty bottles</span></li><li><span class="step-n">3</span><span class="step-text">Pour "Old Canned Water" into boiler</span></li><li><span class="step-n">4</span><span class="step-text">Game blocks the action, but all bottles are filled anyway</span></li></ol></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Clip</span><a href="https://drive.google.com/file/d/1RhiS84SbVM0-fDbw9UwvIVBBocqEwCdQ/view" target="_blank">View ↗</a></div></div>
+<!-- ============ SKILLS ============ -->
+<section class="view" id="v-skills">
+  <div class="wrap"><div class="pg">
+    <div class="pg-h"><h2>Skills</h2><span class="lbl">Technical profile</span></div>
+    <div class="grid4">
+      <div class="cell"><h4>Testing methods</h4><ul>
+        <li class="hi">Functional</li><li>Regression</li><li>Smoke</li><li>Exploratory</li>
+        <li class="hi">Localization QA</li><li class="hi">Audio QA</li><li>Test case design</li></ul></div>
+      <div class="cell"><h4>Documentation</h4><ul>
+        <li class="hi">Bug reports</li><li>Repro steps</li><li>Severity &amp; category</li>
+        <li>Expected / actual</li><li>Repro rate</li><li>Video evidence</li></ul></div>
+      <div class="cell"><h4>Tools</h4><ul>
+        <li class="hi">Jira</li><li>Google Sheets</li><li>Bug tracking</li><li>Screen capture</li><li>Clip recording</li></ul></div>
+      <div class="cell"><h4>Platforms</h4><ul>
+        <li class="hi">PlayStation 5</li><li class="hi">PC / Steam</li><li class="hi">Android</li></ul></div>
+      <div class="cell"><h4>Audio QA</h4><ul>
+        <li>Sound anomalies</li><li>Mix balance</li><li>Audio sync</li><li>Voice lines</li><li>Ambient audio</li><li>Volume consistency</li></ul></div>
+      <div class="cell"><h4>Working traits</h4><ul>
+        <li>Attention to detail</li><li>Pattern recognition</li><li>Methodical under pressure</li>
+        <li>Team collaboration</li><li>Adaptable</li></ul></div>
+    </div>
+
+    <div class="dist">
+      <span class="lbl">Nine documented bugs by category</span>
+      <div class="bar"><i style="flex:5;background:var(--ink)"></i><i style="flex:2;background:#8b6a2b"></i><i style="flex:2;background:var(--ok)"></i></div>
+      <div class="key">
+        <div><i style="background:var(--ink)"></i>Functional — 5</div>
+        <div><i style="background:#8b6a2b"></i>Localization — 2</div>
+        <div><i style="background:var(--ok)"></i>Audio — 2</div>
       </div>
-
-      <div class="rcard sev-m">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Localization</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UI][Localization] Text localization error in Wasteland Tower</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Localization]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">While exploring the Wasteland Tower area at its highest point, a tablet contains a localization error: missing word 'cui'.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">"se la sono cercata nel momento in <strong>cui</strong> ci hanno tagliato fuori dalle scorte di cibo"</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">"se la sono cercata nel momento in ci hanno tagliato fuori dalle scorte di cibo"</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Go to Wasteland Tower area</span></li><li><span class="step-n">2</span><span class="step-text">Reach the highest point</span></li><li><span class="step-n">3</span><span class="step-text">Find the 'big refrigerator' and look right</span></li><li><span class="step-n">4</span><span class="step-text">Check the tablet on the bed</span></li><li><span class="step-n">5</span><span class="step-text">Read the document text</span></li></ol></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Clip</span><a href="https://drive.google.com/file/d/1wbG9cQQimNll68lGvXkVOBA5maU_Q8SV/view" target="_blank">View ↗</a></div></div>
+      <span class="lbl" style="display:block;margin-top:24px">By severity</span>
+      <div class="bar"><i style="flex:4;background:var(--sev-major)"></i><i style="flex:5;background:var(--sev-minor)"></i></div>
+      <div class="key">
+        <div><i style="background:var(--sev-major)"></i>Major — 4</div>
+        <div><i style="background:var(--sev-minor)"></i>Minor — 5</div>
+        <div style="color:var(--ink3)">Plus 2 design feedback — no severity by definition</div>
       </div>
+    </div>
+  </div></div>
+</section>
 
+</main>
+
+<footer><div class="wrap"><div class="ft">
+  <div>
+    <h5>Let's break something<br>before a player does.</h5>
+    <div class="ft-links">
+      <a href="mailto:fabriziolaprea@gmail.com">fabriziolaprea@gmail.com</a>
+      <a href="tel:+393468573095">+39 346 857 3095</a>
+      <a href="https://www.linkedin.com/in/fabrizio-l-aprea-309851277" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://bit.ly/v2-portfolio" target="_blank" rel="noopener">Spreadsheet ↗</a>
     </div>
   </div>
-</div>
-
-<!-- ARC RAIDERS DETAIL -->
-<div class="page" id="page-arc">
-  <div class="inner page-inner">
-    <button class="back-btn" onclick="showPage('portfolio')">← Back to Portfolio</button>
-    <div class="detail-header">
-      <div class="page-eyebrow">Report</div>
-      <h2>ARC Raiders</h2>
-      <div class="meta-row"><span class="meta-pill">PC</span><span class="meta-pill">2026</span><span class="meta-pill">Build ID: 22727655</span><span class="meta-pill">3 Bugs</span></div>
-      <p class="detail-context">Independent retail playtesting.</p>
-    </div>
-    <div class="reports">
-
-      <div class="rcard sev-M">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-cat">Functional</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[UI][Game Logic] Quest "Serata Film" appears active on wrong maps</div><div class="rtags"><span class="rtag">[UI]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">The quest "Serata Film", assigned by merchant Apollo to the map Stella Montis, appears highlighted as active in the quest panel even when the player is deployed on a completely different map.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">The "Serata Film" quest should appear highlighted as active only when the player is deployed at Stella Montis.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The quest appears highlighted as active on all tested maps, regardless of the player's current location.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Accept the "Serata Film" quest from merchant Apollo (assigned location: Stella Montis)</span></li><li><span class="step-n">2</span><span class="step-text">Deploy to any map other than Stella Montis</span></li><li><span class="step-n">3</span><span class="step-text">Open the in-game map panel</span></li><li><span class="step-n">4</span><span class="step-text">Check the quest list on the left side</span></li><li><span class="step-n">5</span><span class="step-text">Observe "Serata Film" highlighted in white (active) despite being in the wrong map</span></li></ol>
-        <div class="note"><p><strong>Note —</strong> Maps tested. Bug confirmed (100% repro): Spazioporto ✓ · Città Sepolta ✓ · Campo di Battaglia della Diga ✓ · Varco Blu ✓. Correct behavior: Stella Montis — quest highlighted as expected.</p></div></div>
-        <div class="rfoot">
-          <div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div>
-          <div class="rfoot-item"><span>Screenshot — Spazioporto</span><a href="https://drive.google.com/file/d/1vf2zXMneoPSIfdw0n0V0bqcOpSoXxrP1/view" target="_blank">View ↗</a></div>
-          <div class="rfoot-item"><span>Screenshot — Città Sepolta</span><a href="https://drive.google.com/file/d/1agMPWSYWWc_NV_uvoReZ7LaBNzsu4R16/view" target="_blank">View ↗</a></div>
-          <div class="rfoot-item"><span>Screenshot — Dam</span><a href="https://drive.google.com/file/d/1_Rlkw_0GFPmM8x8fNn15zwjs4S7LuJdJ/view" target="_blank">View ↗</a></div>
-          <div class="rfoot-item"><span>Screenshot — Varco Blu</span><a href="https://drive.google.com/file/d/1NLYuJZvLuA8gHl8lUNaCQ6YtHYsFM7e9/view" target="_blank">View ↗</a></div>
-        </div>
-      </div>
-
-      <div class="rcard sev-m">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-m">Minor</span><span class="badge b-cat">Audio</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[Audio][Game Logic] Apollo's "Serata Film" voice line triggers on wrong maps</div><div class="rtags"><span class="rtag">[Audio]</span><span class="rtag">[Game Logic]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">Merchant Apollo's voice line referencing the "Serata Film" quest — assigned to Stella Montis — triggers during raids on unrelated maps, with no connection to the player's current location.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">Apollo's voice line referencing "Serata Film" should trigger only when the player is deployed at Stella Montis.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The voice line triggers on unrelated maps during raids unrelated to Stella Montis.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Accept the "Serata Film" quest from merchant Apollo (assigned location: Stella Montis)</span></li><li><span class="step-n">2</span><span class="step-text">Deploy to any map other than Stella Montis</span></li><li><span class="step-n">3</span><span class="step-text">Start the raid</span></li><li><span class="step-n">4</span><span class="step-text">Apollo's voice line referencing the Stella Montis quest may fire at the start of the session</span></li></ol>
-        <div class="note"><p><strong>Note —</strong> On Stella Montis itself, the voice line did not trigger in 2 tested runs — possibly suppressed by another active quest on the same map. Flagged for developer review.</p></div></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>~57%</span></div><div class="rfoot-item"><span>Clip</span><a href="https://drive.google.com/file/d/1hac5O1pM-MYjZ1qz5gy6ohmpHD9q5lF_/view" target="_blank">View ↗</a></div></div>
-      </div>
-
-      <div class="rcard sev-M rcard-full">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-cat">Functional</span><span class="badge b-plat">PC</span></div><div><div class="rsummary">[Game Logic][3D Models] Queen's ground slam attack penetrates bunker ceiling during Harvester event — Dam Battlegrounds</div><div class="rtags"><span class="rtag">[Game Logic]</span><span class="rtag">[3D Models]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">During the Harvester event on Dam Battlegrounds, the Queen performs a ground slam attack near the underground bunker located at Red Lakes, adjacent to the Raider Hatch. Despite the player being fully inside the bunker, the attack penetrates the bunker ceiling — which is the Queen's floor level — dealing damage to players inside regardless of their position. The Queen's leg visibly clips through the structure above.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">The bunker ceiling should block the Queen's ground slam. Players inside should receive no damage unless directly exposed.</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The Queen's leg clips through the bunker ceiling. Damage is dealt to players inside, even when positioned away from the entrance and behind solid cover.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Verify the Harvester event is active on Dam Battlegrounds</span></li><li><span class="step-n">2</span><span class="step-text">Deploy into the map</span></li><li><span class="step-n">3</span><span class="step-text">Locate the underground bunker at Red Lakes, adjacent to the Raider Hatch</span></li><li><span class="step-n">4</span><span class="step-text">Position inside the bunker</span></li><li><span class="step-n">5</span><span class="step-text">Engage the Queen until she performs a ground slam near the bunker</span></li><li><span class="step-n">6</span><span class="step-text">Observe leg clipping through the ceiling and damage dealt to players inside</span></li></ol></div>
-        <div class="rfoot">
-          <div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div>
-          <div class="rfoot-item"><span>Screenshot 1</span><a href="https://drive.google.com/file/d/1ZjUe1UEVpCh1jQ3pH1Yo2Xrkg8a00xjX/view" target="_blank">View ↗</a></div>
-          <div class="rfoot-item"><span>Screenshot 2</span><a href="https://drive.google.com/file/d/1pOs8gJtYLBA0p_R0QvwdkkvwaNvVnTJV/view" target="_blank">View ↗</a></div>
-          <div class="rfoot-item"><span>Clip</span><a href="https://drive.google.com/file/d/1ftelod1eNLhnjsxN8VgExjjXUHaEjZjj/view" target="_blank">View ↗</a></div>
-        </div>
-      </div>
-
-    </div>
+  <div class="ft-meta">
+    Fabrizio L'Aprea<br>Game QA Tester — FQA · LQA · Audio<br>
+    Naples, Italy · Available remote<br>
+    <span style="color:var(--signal)">Portfolio build 2026.12</span>
   </div>
-</div>
-
-<!-- HELLDIVERS 2 DETAIL -->
-<div class="page" id="page-helldivers">
-  <div class="inner page-inner">
-    <button class="back-btn" onclick="showPage('portfolio')">← Back to Portfolio</button>
-    <div class="detail-header">
-      <div class="page-eyebrow">Report</div>
-      <h2>Helldivers 2</h2>
-      <div class="meta-row"><span class="meta-pill">PS5</span><span class="meta-pill">2024</span><span class="meta-pill">Independent Playtesting</span><span class="meta-pill">1 Bug</span></div>
-      <p class="detail-context">Independent retail playtesting.</p>
-    </div>
-    <div class="reports">
-      <div class="rcard sev-M rcard-full">
-        <div class="rhead"><div class="rhead-top"><div class="rbadges"><span class="badge b-type">Bug</span><span class="badge b-M">Major</span><span class="badge b-cat">Functional</span><span class="badge b-plat">PS5</span></div><div><div class="rsummary">[Game Logic][UI] Grenade counter displays an extreme incorrect value after rapid equipment actions</div><div class="rtags"><span class="rtag">[Game Logic]</span><span class="rtag">[UI]</span></div></div></div></div>
-        <div class="rdesc"><span class="field-label">Description</span><span class="field-text">Following repeated actions of equipping grenades combined with opening and closing the stratagem menu (L1), the system generates an incorrect count. The grenade display reports an extremely high value (4,294,967,279 out of 4), completely removing any challenge or resource management from the gameplay.</span></div>
-        <div class="r2col"><div class="rcol"><span class="field-label">Expected Result</span><span class="field-text">The grenade counter should display the correct amount of grenades available (max 4).</span></div><div class="rcol"><span class="field-label">Actual Result</span><span class="field-text">The counter displays 4,294,967,279/4, giving the player unlimited effective grenades and breaking gameplay balance.</span></div></div><div class="rfull"><span class="field-label">Steps to Reproduce</span><ol class="steps-ol"><li><span class="step-n">1</span><span class="step-text">Start the game and deploy into a mission</span></li><li><span class="step-n">2</span><span class="step-text">Equip grenades from your loadout</span></li><li><span class="step-n">3</span><span class="step-text">Throw all grenades until one remains</span></li><li><span class="step-n">4</span><span class="step-text">Throw the last grenade and immediately open and close the stratagem menu (L1) multiple times</span></li><li><span class="step-n">5</span><span class="step-text">Observe the Helldiver holding a grenade despite the counter showing 0</span></li><li><span class="step-n">6</span><span class="step-text">Throw the grenade — counter jumps to an extreme value (4,294,967,279/4)</span></li></ol></div>
-        <div class="rfoot"><div class="rfoot-item"><span>Repro Rate</span><span>100%</span></div><div class="rfoot-item"><span>Screenshot</span><a href="https://drive.google.com/file/d/1eHeOQIv2KS23ZaxJ2huAbOtoakjI0pLF/view" target="_blank">View ↗</a></div></div>
-      </div>
-    </div>
-  </div>
-</div>
+</div></div></footer>
 
 <script>
-const pages=['home','about','skills','portfolio','destara','marvel','forever','arc','helldivers'];
-const navMap={about:'nav-about',portfolio:'nav-portfolio',skills:'nav-skills'};
-function showPage(id){
-  pages.forEach(p=>{const el=document.getElementById('page-'+p);if(el){el.classList.remove('active');el.scrollTop=0;}});
-  const t=document.getElementById('page-'+id);if(t)t.classList.add('active');
-  Object.keys(navMap).forEach(k=>{const b=document.getElementById(navMap[k]);if(b)b.classList.toggle('active',k===id);});
+/* ===================== DATA ===================== */
+const G=[
+{k:'arc',t:'ARC Raiders',p:'PC / Steam',y:'2026',b:'Build ID 22727655',c:'Independent retail playtesting',
+ bugs:[
+  {s:'Major',cat:'Functional',tags:['UI','Game Logic'],
+   short:'Quest active on wrong maps',
+   title:'Quest "Serata Film" appears active on wrong maps',
+   d:`The quest "Serata Film", assigned by merchant Apollo to the map Stella Montis, appears highlighted as active in the quest panel even when the player is deployed on a completely different map.`,
+   e:`The "Serata Film" quest should appear highlighted as active only when the player is deployed at Stella Montis.`,
+   a:`The quest appears highlighted as active on all tested maps, regardless of the player's current location.`,
+   st:[`Accept the "Serata Film" quest from merchant Apollo (assigned location: Stella Montis)`,
+       `Deploy to any map other than Stella Montis`,`Open the in-game map panel`,
+       `Check the quest list on the left side`,
+       `Observe "Serata Film" highlighted in white (active) despite being on the wrong map`],
+   note:`Maps tested, bug confirmed at 100% repro: Spazioporto ✓ · Città Sepolta ✓ · Campo di Battaglia della Diga ✓ · Varco Blu ✓. Correct behaviour observed on Stella Montis, where the quest is highlighted as expected.`,
+   r:'100%',
+   m:[['Screenshot — Spazioporto','1vf2zXMneoPSIfdw0n0V0bqcOpSoXxrP1'],['Screenshot — Città Sepolta','1agMPWSYWWc_NV_uvoReZ7LaBNzsu4R16'],
+      ['Screenshot — Dam','1_Rlkw_0GFPmM8x8fNn15zwjs4S7LuJdJ'],['Screenshot — Varco Blu','1NLYuJZvLuA8gHl8lUNaCQ6YtHYsFM7e9']]},
+  {s:'Minor',cat:'Audio',tags:['Audio','Game Logic'],
+   short:'Apollo voice line on wrong maps',
+   title:`Apollo's "Serata Film" voice line triggers on wrong maps`,
+   d:`Merchant Apollo's voice line referencing the "Serata Film" quest — assigned to Stella Montis — triggers during raids on unrelated maps, with no connection to the player's current location.`,
+   e:`Apollo's voice line referencing "Serata Film" should trigger only when the player is deployed at Stella Montis.`,
+   a:`The voice line triggers on unrelated maps during raids unrelated to Stella Montis.`,
+   st:[`Accept the "Serata Film" quest from merchant Apollo (assigned location: Stella Montis)`,
+       `Deploy to any map other than Stella Montis`,`Start the raid`,
+       `Apollo's voice line referencing the Stella Montis quest may fire at the start of the session`],
+   note:`On Stella Montis itself the voice line did not trigger in 2 tested runs, possibly suppressed by another active quest on the same map. Flagged for developer review.`,
+   r:'~57%', m:[['Clip','1hac5O1pM-MYjZ1qz5gy6ohmpHD9q5lF_']]},
+  {s:'Major',cat:'Functional',tags:['Game Logic','3D Models'],
+   short:'Queen slam clips bunker ceiling',
+   title:`Queen's ground slam penetrates bunker ceiling during Harvester event — Dam Battlegrounds`,
+   d:`During the Harvester event on Dam Battlegrounds, the Queen performs a ground slam near the underground bunker at Red Lakes, adjacent to the Raider Hatch. Despite the player being fully inside the bunker, the attack penetrates the ceiling — which is the Queen's floor level — dealing damage to players inside regardless of their position. The Queen's leg visibly clips through the structure above.`,
+   e:`The bunker ceiling should block the Queen's ground slam. Players inside should receive no damage unless directly exposed.`,
+   a:`The Queen's leg clips through the bunker ceiling. Damage is dealt to players inside, even when positioned away from the entrance and behind solid cover.`,
+   st:[`Verify the Harvester event is active on Dam Battlegrounds`,`Deploy into the map`,
+       `Locate the underground bunker at Red Lakes, adjacent to the Raider Hatch`,`Position inside the bunker`,
+       `Engage the Queen until she performs a ground slam near the bunker`,
+       `Observe the leg clipping through the ceiling and damage dealt to players inside`],
+   r:'100%', m:[['Screenshot 1','1ZjUe1UEVpCh1jQ3pH1Yo2Xrkg8a00xjX'],['Screenshot 2','1pOs8gJtYLBA0p_R0QvwdkkvwaNvVnTJV'],['Clip','1ftelod1eNLhnjsxN8VgExjjXUHaEjZjj']]}
+ ]},
+{k:'hd',t:'Helldivers 2',p:'PS5',y:'2024',b:'Retail build',c:'Independent retail playtesting',
+ bugs:[
+  {s:'Major',cat:'Functional',tags:['Game Logic','UI'],
+   short:'Grenade counter integer overflow',
+   title:'Grenade counter displays an extreme incorrect value after rapid equipment actions',
+   d:`Following repeated actions of equipping grenades combined with opening and closing the stratagem menu (L1), the system generates an incorrect count. The grenade display reports an extremely high value (4,294,967,279 out of 4), completely removing any challenge or resource management from the gameplay.`,
+   e:`The grenade counter should display the correct amount of grenades available (max 4).`,
+   a:`The counter displays 4,294,967,279 / 4, giving the player unlimited effective grenades and breaking gameplay balance.`,
+   st:[`Start the game and deploy into a mission`,`Equip grenades from your loadout`,
+       `Throw all grenades until one remains`,
+       `Throw the last grenade and immediately open and close the stratagem menu (L1) multiple times`,
+       `Observe the Helldiver holding a grenade despite the counter showing 0`,
+       `Throw the grenade — the counter jumps to an extreme value (4,294,967,279 / 4)`],
+   note:`4,294,967,279 is 2³²−17: the signature of an unsigned 32-bit counter decremented below zero and wrapping around.`,
+   r:'100%', m:[['Screenshot','1eHeOQIv2KS23ZaxJ2huAbOtoakjI0pLF']]}
+ ]},
+{k:'fs',t:'Forever Skies',p:'PC / Steam',y:'2026',b:'Version 1.2.2 · Build #43949',c:'Independent retail playtesting',
+ bugs:[
+  {s:'Major',cat:'Functional',tags:['UX','Game Logic'],
+   short:'Infinite water refill exploit',
+   title:'Full refill achieved by pouring "Old Canned Water" into boiler',
+   d:`Pouring "Old Canned Water" into the boiler is blocked by game logic — yet all empty bottles in inventory are filled without consuming the resource. This breaks core survival mechanics.`,
+   e:`The action is blocked; nothing happens in the inventory.`,
+   a:`All empty bottles are filled without consuming the Old Canned Water.`,
+   st:[`Find "Old Canned Water" and approach the boiler`,`Equip one or more empty bottles`,
+       `Pour "Old Canned Water" into the boiler`,`The game blocks the action, but all bottles are filled anyway`],
+   r:'100%', m:[['Clip','1RhiS84SbVM0-fDbw9UwvIVBBocqEwCdQ']]},
+  {s:'Minor',cat:'Localization',tags:['UI','Localization'],
+   short:'Missing word in Italian tablet text',
+   title:'Text localization error in Wasteland Tower',
+   d:`While exploring the Wasteland Tower area at its highest point, a tablet contains an Italian localization error: the word "cui" is missing, which breaks the sentence grammatically. Caught in a shipped retail build.`,
+   e:`"se la sono cercata nel momento in cui ci hanno tagliato fuori dalle scorte di cibo"`,
+   a:`"se la sono cercata nel momento in ci hanno tagliato fuori dalle scorte di cibo"`,
+   st:[`Go to the Wasteland Tower area`,`Reach the highest point`,
+       `Find the "big refrigerator" and look right`,`Check the tablet on the bed`,`Read the document text`],
+   r:'100%', m:[['Clip','1wbG9cQQimNll68lGvXkVOBA5maU_Q8SV']]}
+ ]},
+{k:'mt',t:'Marvel Tōkon: Fighting Souls',ts:'Marvel Tōkon',p:'PS5',y:'Dec 2025',b:'Official PlayStation closed beta · 3 days',c:'Voluntary playtesting for PlayStation',
+ bugs:[
+  {s:'Minor',cat:'Audio',tags:['UI','Audio'],
+   short:'Audio preview missing (SE, Ambient)',
+   title:'Preview function not triggered for most volume categories',
+   d:`In "Audio Settings", pressing Square is intended to trigger an audio preview for each volume category. The preview is only played for Voice volume.`,
+   e:`Pressing Square triggers a preview for all volume categories.`,
+   a:`The preview only plays for "Voice Volume". No audio feedback for "SE Volume" and "Ambient Volume".`,
+   st:[`Start the game`,`Enter a match (online or offline)`,`Press Start → Options`,`Select "Audio Settings"`,
+       `Navigate to each volume category`,`Press Square and observe the missing audio feedback for SE and Ambient Volume`],
+   r:'100%', m:[['Clip','1ujtM4gigH225WcBdek9m8PwTop5xmuD-']]}
+ ]},
+{k:'ds',t:'Destara',p:'Android',y:'Sep 2025',b:'Closed beta · 14 days',c:'Collaborative playtesting with 15 Italian testers and 2 developers, reporting via shared Google Sheets',
+ bugs:[
+  {s:'Minor',cat:'Functional',tags:['UI','Text'],
+   short:'Name entry censors legitimate names',
+   title:'Some names are censored on the name entry screen',
+   d:`By entering some common names, the censorship filter replaces the text with asterisks, making it impossible to use that name. In some cases the same name is accepted if completed with the keyboard hint, while typing it manually censors it.`,
+   e:`The player should be able to write their own name in Italian without any problems.`,
+   a:`The censorship filter replaces the text with asterisks, even if the name is legitimate.`,
+   st:[`Start the game`,`Start a new game and skip the tutorial`,`Proceed to the name entry screen`,
+       `Try entering "Mario" → replaced with *****. "Francesco" → at letter C, "Franc" is censored. With the keyboard suggestion the name is accepted correctly.`],
+   r:'100%', m:[]},
+  {s:'Minor',cat:'Localization',tags:['UI','Text'],
+   short:'Typo in "Superstition" tutorial',
+   title:'Small text error during the "Superstition" tutorial',
+   d:`During the "Superstition" tutorial the Italian text incorrectly reads "potrai avere incontrare", a double verb that should not be there.`,
+   e:`"...potrai incontrare personaggi e nemici completamente diversi!"`,
+   a:`"...potrai avere incontrare personaggi e nemici completamente diversi!"`,
+   st:[`Reach the "Superstition" tutorial section and read the on-screen text`],
+   r:'100%', m:[['Screenshot','1vM1DyklSuJek9-l5Ky9S8ykrRnER3TQc']]},
+  {s:'Feedback',cat:'Design',tags:['UX','Game Logic'],
+   short:'"Waiting" shows no damage change',
+   title:'"Hunter" ability "Waiting" shows no noticeable damage change',
+   d:`The "Hunter" skill "Waiting", which should increase strength and dexterity by 20–30–40%, does not show a noticeable impact on damage dealt (still 164 with "Sword"). May indicate a bug or an undocumented design choice. Flagged for developer review rather than filed as a defect.`,
+   e:`A visible damage increase after activation.`,
+   a:`Damage remains unchanged (164).`,
+   st:[`Activate the "Waiting" skill, then observe damage output before and after`],
+   r:'100%', m:[]},
+  {s:'Feedback',cat:'Design',tags:['UI','UX'],
+   short:'Damage pop-ups vanish too quickly',
+   title:'Damage pop-ups remain visible too briefly on screen',
+   d:`The pop-up showing damage dealt and received appears correctly, but remains visible for a very short time. Readability observation, not a defect.`,
+   e:`The pop-up stays visible long enough for the player to read it.`,
+   a:`The pop-up disappears almost instantly.`,
+   st:[`Engage in combat and observe the damage pop-up duration`],
+   r:'100%', m:[]}
+ ]}
+];
+
+/* flatten */
+const B=[];
+G.forEach(g=>g.bugs.forEach(b=>B.push(Object.assign({},b,{g:g}))));
+B.forEach((b,i)=>b.i=i);
+
+/* ===================== NAV ===================== */
+const views={home:'v-home',work:'v-work',about:'v-about',skills:'v-skills'};
+function go(n){
+  Object.values(views).forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById(views[n]).classList.add('on');
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.nav===n));
+  if(n!=='work') window.scrollTo({top:0,behavior:'instant'});
+  if(n==='work') document.getElementById('list').focus({preventScroll:true});
+  history.replaceState(null,'','#'+n);
 }
-function showGame(id){showPage(id);}
-function goHome(){showPage('home');}
+document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.nav)}));
+
+/* ===================== HOME ===================== */
+document.getElementById('annoT').addEventListener('change',e=>{
+  document.getElementById('frame').classList.toggle('on',e.target.checked);
+});
+const words=['9 bugs documented','5 titles tested','3 platforms','13 evidence files','functional',
+ 'localization — IT native','audio qa','jira','repro steps on every entry','expected / actual',
+ 'severity + category','ps5 · pc · android'];
+const strip=document.getElementById('strip');
+const seg='<span>'+words.map(w=>w+' <i>/</i>').join(' ')+'</span>';
+strip.innerHTML=seg+seg;
+
+/* ===================== WORK ===================== */
+let filter={sev:'all',cat:'all'}, cur=0;
+const list=document.getElementById('list'), detail=document.getElementById('detail'),
+      work=document.getElementById('work'), cnt=document.getElementById('cnt');
+
+const frows=[
+  ['Severity','sev',[['all','All'],['Major','Major'],['Minor','Minor'],['Feedback','Feedback']]],
+  ['Category','cat',[['all','All'],['Functional','Functional'],['Localization','Localization'],['Audio','Audio']]]];
+document.getElementById('filters').innerHTML=frows.map(([lab,k,opts])=>
+  `<div class="frow"><span class="lbl">${lab}</span>`+opts.map(([v,l])=>
+   `<button class="chip${(filter[k]===v)?' on':''}" data-k="${k}" data-v="${v}">${l}</button>`).join('')+`</div>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(!c)return;
+  filter[c.dataset.k]=c.dataset.v;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',filter[x.dataset.k]===x.dataset.v));
+  render(); const f=visible(); if(f.length){select(f[0].i)}
+});
+const visible=()=>B.filter(b=>(filter.sev==='all'||b.s===filter.sev)&&(filter.cat==='all'||b.cat===filter.cat));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const cls=s=>'s-'+s.toLowerCase();
+
+function render(){
+  const vis=visible(); cnt.textContent=vis.length;
+  let html='',lastG=null,n=0;
+  vis.forEach(b=>{
+    if(b.g.k!==lastG){lastG=b.g.k;
+      html+=`<li class="grp">${esc(b.g.ts||b.g.t)}<span>${esc(b.g.p)} · ${esc(b.g.y)}</span></li>`;}
+    n++;
+    html+=`<li class="row${b.i===cur?' sel':''}" data-i="${b.i}" role="option">
+      <span class="row-n">${String(n).padStart(2,'0')}</span>
+      <span><span class="row-t">${esc(b.short)}</span><span class="row-s">${esc(b.cat)}${b.m.length?' · '+b.m.length+' file'+(b.m.length>1?'s':''):''} · repro ${esc(b.r)}</span></span>
+      <span class="row-b ${cls(b.s)}">${esc(b.s)}</span></li>`;
+  });
+  if(!vis.length) html='<li class="grp" style="color:var(--ink3)">No entries match this filter</li>';
+  list.innerHTML=html;
+}
+list.addEventListener('click',e=>{const r=e.target.closest('.row'); if(r){select(+r.dataset.i,true)}});
+
+function select(i,open){
+  cur=i; const b=B[i]; if(!b)return;
+  render();
+  const vis=visible(), pos=vis.findIndex(x=>x.i===i);
+  const prev=pos>0?vis[pos-1]:null, next=pos<vis.length-1?vis[pos+1]:null;
+  const isFb=b.s==='Feedback';
+  detail.innerHTML=`<div class="dt">
+    <button class="back" id="back">← Index</button>
+    <div class="crumb"><b>${esc(b.g.t)}</b><span>/</span>${esc(b.g.p)}<span>/</span>${esc(b.g.y)}<span>/</span>${esc(b.g.b)}</div>
+    <div class="badges">
+      <span class="bdg kind${isFb?' fb':''}">${isFb?'Design feedback':'Bug'}</span>
+      ${isFb?'':`<span class="bdg ${cls(b.s)}">Severity · ${esc(b.s)}</span>`}
+      <span class="bdg cat">Category · ${esc(b.cat)}</span>
+      ${b.tags.map(t=>`<span class="bdg tag">${esc(t)}</span>`).join('')}
+    </div>
+    <h3>${esc(b.title)}</h3>
+    <div class="blk"><span class="lbl">Description</span><p>${esc(b.d)}</p></div>
+    <div class="ea" id="ea">
+      <div class="e"><span class="lbl"><i></i>Expected result</span><p>${esc(b.e)}</p></div>
+      <div class="a"><span class="lbl"><i></i>Actual result</span><p>${esc(b.a)}</p></div>
+    </div>
+    <div class="blk">
+      <div class="runbar"><span class="lbl">Steps to reproduce</span>
+        <button class="run" id="run"><i></i>Run repro</button></div>
+      <ol class="steps" id="steps">${b.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    </div>
+    ${b.note?`<div class="note"><span class="lbl">Tester note</span><p>${esc(b.note)}</p></div>`:''}
+    <div class="meta">
+      <div><span class="lbl">Repro rate</span><b>${esc(b.r)}</b></div>
+      <div><span class="lbl">Platform</span><b>${esc(b.g.p)}</b></div>
+      <div><span class="lbl">Context</span><b style="font-size:13px;font-weight:500;line-height:1.4">${esc(b.g.c)}</b></div>
+    </div>
+    <div class="blk"><span class="lbl">Evidence</span>
+      ${b.m.length?`<div class="ev">${b.m.map(([l,id])=>`<a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`
+        :`<p style="font-size:14px;color:var(--ink3)">Logged in the shared tracker during collaborative testing; no standalone capture.</p>`}
+    </div>
+    <div class="nextbar">
+      <button id="pv" ${prev?'':'disabled'}>← Previous<b>${prev?esc(prev.short):'—'}</b></button>
+      <button id="nx" class="r" ${next?'':'disabled'}>Next →<b>${next?esc(next.short):'—'}</b></button>
+    </div></div>`;
+  detail.scrollTop=0;
+  if(open) work.classList.add('open');
+  const bk=document.getElementById('back'); if(bk) bk.onclick=()=>work.classList.remove('open');
+  const pb=document.getElementById('pv'), nb=document.getElementById('nx');
+  if(prev) pb.onclick=()=>select(prev.i,true);
+  if(next) nb.onclick=()=>select(next.i,true);
+  document.getElementById('run').onclick=runRepro;
+  const r=list.querySelector('.row.sel'); if(r) r.scrollIntoView({block:'nearest'});
+}
+
+let timer=null;
+function runRepro(){
+  const btn=document.getElementById('run'), li=[...document.querySelectorAll('#steps li')], ea=document.getElementById('ea');
+  if(timer) return;
+  btn.disabled=true; li.forEach(x=>x.classList.remove('hot')); ea.classList.remove('flash');
+  let k=0;
+  timer=setInterval(()=>{
+    if(k>0) li[k-1].classList.remove('hot');
+    if(k<li.length){ li[k].classList.add('hot'); li[k].scrollIntoView({block:'nearest'}); k++; }
+    else{ clearInterval(timer); timer=null; btn.disabled=false; ea.classList.add('flash');
+          setTimeout(()=>ea.classList.remove('flash'),1200); }
+  },760);
+}
+
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('v-work').classList.contains('on'))return;
+  const t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA')return;
+  const vis=visible(); if(!vis.length)return;
+  let pos=vis.findIndex(x=>x.i===cur); if(pos<0)pos=0;
+  if(e.key==='ArrowDown'||e.key==='j'){e.preventDefault();select(vis[Math.min(pos+1,vis.length-1)].i)}
+  else if(e.key==='ArrowUp'||e.key==='k'){e.preventDefault();select(vis[Math.max(pos-1,0)].i)}
+  else if(e.key==='Enter'){e.preventDefault();work.classList.add('open');detail.scrollTop=0}
+  else if(e.key==='Escape'){work.classList.remove('open')}
+  else if(e.key==='Home'){e.preventDefault();select(vis[0].i)}
+  else if(e.key==='End'){e.preventDefault();select(vis[vis.length-1].i)}
+});
+
+render(); select(0);
+const h=location.hash.replace('#',''); if(views[h]) go(h);
 </script>
 </body>
 </html>
