@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fabrizio L'Aprea — Game QA Tester</title>
-<meta name="description" content="Game QA Tester — functional, localization (IT native) and audio QA. Nine documented bugs across five titles and three platforms, with full repro steps and evidence.">
+<title>Fabrizio L'Aprea, Game QA Tester</title>
+<meta name="description" content="Game QA tester. Functional, localization (Italian native) and audio QA. Nine documented bugs across five games and three platforms, each with steps to reproduce and evidence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Martian+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -13,12 +13,28 @@
   --paper:#e5e4e0; --card:#f3f2ef; --card2:#eceae6;
   --ink:#121211; --ink2:#55534d; --ink3:#8b887f; --meta:#6b6860;
   --rule:#cdcbc4; --rule2:#dddbd5;
-  --signal:#d6453f;
-  --sev-critical:#8d1c13; --sev-major:#d6453f; --sev-minor:#2d5f99; --sev-trivial:#7a776f; --sev-feedback:#2d7a58;
-  --ok:#2d7a58;
+  --signal:#cf3f39;
+  --sev-critical:#8d1c13; --sev-major:#cf3f39; --sev-minor:#2d5f99; --sev-trivial:#7a776f; --sev-feedback:#2d7a58;
+  --ok:#2d7a58; --loc:#8b6a2b;
+  --actual-bg:#f6edec; --actual-hot:#f0d6d4;
+  --band:#121211; --band-ink:#e5e4e0;
+  --spot:rgba(90,96,110,.10);
   --mono:'Martian Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
+html[data-theme="dark"]{
+  --paper:#111316; --card:#181b1f; --card2:#1d2126;
+  --ink:#eceae5; --ink2:#aeaba4; --ink3:#6e6b64; --meta:#93908a;
+  --rule:#2c3137; --rule2:#23272c;
+  --signal:#e8584f;
+  --sev-critical:#ff7063; --sev-major:#e8584f; --sev-minor:#5f9fe0; --sev-trivial:#8a867e; --sev-feedback:#49b185;
+  --ok:#49b185; --loc:#c79a4a;
+  --actual-bg:rgba(232,88,79,.09); --actual-hot:rgba(232,88,79,.19);
+  --band:#e5e4e0; --band-ink:#111316;
+  --spot:rgba(150,170,200,.07);
+}
+html{background:var(--paper)}
+html,body{transition:background-color .25s ease,color .25s ease}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
@@ -26,17 +42,20 @@ body{
   -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.5;
   min-height:100vh; display:flex; flex-direction:column;
 }
-.grain{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.06;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+/* soft light that follows the pointer, behind everything */
+.spot{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(620px circle at var(--mx,50%) var(--my,40%),var(--spot),transparent 68%)}
+.spot.live{opacity:1}
+@media(prefers-reduced-motion:reduce){.spot{display:none}}
 .mono{font-family:var(--mono)}
 .lbl{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--meta)}
 
 /* ---------- header ---------- */
-.top{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:28px;
-  padding:0 clamp(16px,3vw,40px);height:64px;background:rgba(229,228,224,.9);
+.top{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:22px;
+  padding:0 clamp(16px,3vw,48px);height:64px;background:color-mix(in srgb,var(--paper) 88%,transparent);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-right:auto}
-.brand-mark{display:grid;place-items:center;width:32px;height:32px;background:var(--ink);color:var(--paper);
+.brand-mark{display:grid;place-items:center;width:32px;height:32px;background:var(--signal);color:#fff;
   font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em}
 .brand-txt b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .brand-txt em{display:block;font-family:var(--mono);font-style:normal;font-size:9px;font-weight:400;
@@ -47,10 +66,13 @@ body{
 .nav button:hover{color:var(--ink)}
 .nav button.on{color:var(--ink)}
 .nav button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--signal)}
-.hire{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-family:var(--mono);
+.hire,.theme{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-family:var(--mono);
   font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--rule);
-  padding:8px 13px;transition:border-color .15s,background .15s}
-.hire:hover{border-color:var(--ink);background:var(--card)}
+  padding:8px 13px;transition:border-color .15s,background .15s;background:none;cursor:pointer}
+.hire:hover,.theme:hover{border-color:var(--ink);background:var(--card)}
+.theme svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
+.theme .moon{display:none} html[data-theme="dark"] .theme .moon{display:block}
+html[data-theme="dark"] .theme .sun{display:none}
 .hire i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:block;
   box-shadow:0 0 0 0 rgba(45,122,88,.5);animation:p 2.4s infinite}
 @keyframes p{0%{box-shadow:0 0 0 0 rgba(45,122,88,.45)}70%{box-shadow:0 0 0 7px rgba(45,122,88,0)}100%{box-shadow:0 0 0 0 rgba(45,122,88,0)}}
@@ -58,7 +80,7 @@ body{
 main{flex:1}
 .view{display:none}
 .view.on{display:block}
-.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
 
 /* ---------- home ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(28px,4vw,58px);
@@ -66,21 +88,22 @@ main{flex:1}
 .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}
 .eyebrow span{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
 .eyebrow hr{flex:1;border:0;border-top:1px solid var(--rule)}
-h1{font-size:clamp(42px,7.2vw,92px);font-weight:900;line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+h1{font-size:clamp(32px,4.4vw,58px);font-weight:800;line-height:1.06;letter-spacing:-.028em}
 h1 em{font-style:normal;color:var(--signal)}
 .lede{margin-top:24px;max-width:48ch;font-size:16.5px;line-height:1.62;color:var(--ink2)}
 .lede b{color:var(--ink);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
   border:1px solid var(--rule);margin-top:34px}
-.stat{background:var(--paper);padding:14px 14px 13px}
+.stat{background:var(--paper);padding:14px 14px 13px;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:background .14s}
+.stat:hover{background:var(--card)}
 .stat b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1}
 .stat span{display:block;font-family:var(--mono);font-size:8.5px;font-weight:400;letter-spacing:.11em;
   text-transform:uppercase;color:var(--ink3);margin-top:7px;line-height:1.45}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;border:1px solid var(--ink);
-  background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10px;font-weight:500;
+  background:var(--ink);color:var(--paper);font-family:var(--mono);font-family:var(--mono);font-size:10px;font-weight:500;
   letter-spacing:.13em;text-transform:uppercase;padding:13px 19px;transition:background .15s,color .15s}
-.btn:hover{background:var(--signal);border-color:var(--signal)}
+.btn:hover{background:var(--signal);border-color:var(--signal);color:#fff}
 .btn.ghost{background:none;color:var(--ink);border-color:var(--rule)}
 .btn.ghost:hover{background:none;border-color:var(--ink);color:var(--ink)}
 
@@ -88,7 +111,7 @@ h1 em{font-style:normal;color:var(--signal)}
 .frame{position:relative;border:1px solid var(--rule);background:var(--card);padding:13px}
 .scene{position:relative;aspect-ratio:16/9;background:#1d242c;overflow:hidden}
 .scene img{display:block;width:100%;height:100%;object-fit:cover}
-/* annotation layer — positions are % of the frame, anchored to the real HUD counter */
+/* annotation layer, positions are % of the frame, anchored to the real HUD counter */
 .ann{opacity:0;transition:opacity .3s ease}
 .frame.on .ann{opacity:1}
 .ring{position:absolute;left:5.5%;top:83.6%;width:12.0%;height:5.4%;border:2px solid var(--signal);
@@ -126,7 +149,9 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- work ---------- */
-.work{display:grid;grid-template-columns:minmax(320px,424px) minmax(0,1fr);min-height:calc(100vh - 64px)}
+.work{display:grid;grid-template-columns:clamp(340px,30vw,520px) minmax(0,1fr);min-height:calc(100vh - 64px);
+  max-width:1760px;margin:0 auto}
+@media(min-width:1800px){.work{border-left:1px solid var(--rule);border-right:1px solid var(--rule)}}
 .index{border-right:1px solid var(--rule);display:flex;flex-direction:column;background:var(--card)}
 .index-head{padding:26px clamp(18px,2vw,28px) 18px;border-bottom:1px solid var(--rule)}
 .index-head h2{font-size:28px;font-weight:800;letter-spacing:-.025em;text-transform:uppercase;line-height:1}
@@ -140,12 +165,11 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
 .chip:hover{border-color:var(--ink3);color:var(--ink)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .list{list-style:none;overflow-y:auto;flex:1}
-.grp{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-  padding:9px clamp(18px,2vw,28px);background:var(--card2);border-top:1px solid var(--rule);
-  border-bottom:1px solid var(--rule2);font-family:var(--mono);font-size:10.5px;font-weight:600;
-  letter-spacing:.11em;text-transform:uppercase;color:var(--ink)}
-.grp:first-child{border-top:0}
-.grp span{font-weight:300;color:var(--meta);letter-spacing:.08em;font-size:9.5px}
+.grp{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px clamp(18px,2vw,28px);background:var(--band);color:var(--band-ink);
+  font-size:13.5px;font-weight:700;letter-spacing:-.005em}
+.grp span{font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.12em;
+  text-transform:uppercase;opacity:.62}
 .row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;cursor:pointer;
   padding:13px clamp(18px,2vw,28px);border-left:2px solid transparent;border-bottom:1px solid var(--rule2);
   transition:background .12s}
@@ -153,8 +177,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
 .row.sel{background:var(--paper);border-left-color:var(--signal)}
 .row-n{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--ink3)}
 .row.sel .row-n{color:var(--signal);font-weight:600}
-.row-t{display:block;font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.32;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-t{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.012em;line-height:1.3;color:var(--ink)}
 .row-s{display:block;font-size:12.5px;color:var(--meta);margin-top:4px;line-height:1.3}
 .row-b{font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
   padding:4px 6px;border:1px solid;white-space:nowrap}
@@ -172,7 +195,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
 
 /* ---------- detail ---------- */
 .detail{overflow-y:auto;max-height:calc(100vh - 64px)}
-.dt{padding:clamp(22px,3.4vw,46px) clamp(18px,3.4vw,56px) 72px;max-width:860px}
+.dt{padding:clamp(22px,3vw,48px) clamp(18px,3vw,56px) 80px;max-width:940px;margin:0 auto}
 .back{display:none;align-items:center;gap:7px;background:none;border:0;cursor:pointer;font-family:var(--mono);
   font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:18px;padding:0}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;
@@ -196,15 +219,15 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
 .ea .e .lbl{color:var(--ok)} .ea .e .lbl i{background:var(--ok)}
 .ea .a .lbl{color:var(--signal)} .ea .a .lbl i{background:var(--signal)}
 .ea p{font-size:15px;line-height:1.62;color:var(--ink)}
-.ea .a{background:#f6edec}
+.ea .a{background:var(--actual-bg)}
 .ea.flash .a{animation:fl 1.1s ease}
-@keyframes fl{0%,100%{background:#f6edec}35%{background:#f0d6d4}}
+@keyframes fl{0%,100%{background:var(--actual-bg)}35%{background:var(--actual-hot)}}
 .steps{list-style:none;counter-reset:s;margin-top:4px;border-top:1px solid var(--rule2)}
 .steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:11px 8px;
   border-bottom:1px solid var(--rule2);font-size:15.5px;line-height:1.58;color:var(--ink2);transition:background .18s}
 .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:10px;font-weight:500;
   color:var(--ink3);padding-top:4px;letter-spacing:.06em}
-.steps li.hot{background:#f6edec;color:var(--ink)}
+.steps li.hot{background:var(--actual-bg);color:var(--ink)}
 .steps li.hot::before{color:var(--signal);font-weight:600}
 .runbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;flex-wrap:wrap}
 .run{display:inline-flex;align-items:center;gap:8px;cursor:pointer;background:none;border:1px solid var(--rule);
@@ -231,7 +254,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
   text-transform:uppercase;color:var(--ink2);padding:6px 0;text-align:left;max-width:46%}
 .nextbar button:hover{color:var(--signal)}
 .nextbar button:disabled{opacity:.3;cursor:default}
-.nextbar b{display:block;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:-.01em;
+.nextbar b{display:block;min-height:1.2em;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:-.01em;
   text-transform:none;color:inherit;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nextbar .r{text-align:right}
 
@@ -239,7 +262,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
 .pg{padding:clamp(34px,5vh,64px) 0 86px}
 .pg-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
   padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:38px}
-.pg-h h2{font-size:clamp(34px,5.4vw,62px);font-weight:900;letter-spacing:-.035em;text-transform:uppercase;line-height:.92}
+.pg-h h2{font-size:clamp(26px,3.4vw,42px);font-weight:800;letter-spacing:-.028em;text-transform:uppercase;line-height:1}
 .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(26px,4vw,62px);align-items:start}
 .prose p{font-size:16.5px;line-height:1.72;color:var(--ink2);margin-bottom:17px;max-width:60ch}
 .prose p b{color:var(--ink);font-weight:600}
@@ -252,16 +275,16 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
 .grid4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);
   border:1px solid var(--rule)}
 .cell{background:var(--card);padding:19px 20px 21px}
-.cell h4{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+.cell h4{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
   color:var(--ink);padding-bottom:11px;margin-bottom:13px;border-bottom:1px solid var(--rule2)}
 .cell ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.cp{font-size:14.5px;line-height:1.66;color:var(--ink2)}
 .cell li{font-family:var(--mono);font-size:9.5px;font-weight:400;letter-spacing:.05em;color:var(--ink2);
   border:1px solid var(--rule2);padding:5px 8px;background:var(--paper)}
 .cell li.hi{border-color:var(--ink);color:var(--ink);font-weight:500}
 .dist{margin-top:46px;border:1px solid var(--rule);padding:20px 22px 22px;background:var(--card)}
 .bar{display:flex;height:11px;margin:15px 0 13px;gap:1px}
 .bar i{display:block;font-style:normal}
-.bar .f{background:var(--ink)} .bar .l{background:var(--sev-minor)} .bar .au{background:var(--signal)}
 .key{display:flex;flex-wrap:wrap;gap:20px}
 .key div{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
   text-transform:uppercase;color:var(--ink2)}
@@ -270,7 +293,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:14p
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
 .ft{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;padding:30px 0 26px}
-.ft h5{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.028em;text-transform:uppercase;line-height:1}
+.ft h5{font-size:clamp(19px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .ft-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
 .ft-links a{text-decoration:none;color:var(--ink);font-family:var(--mono);font-size:9px;font-weight:500;
   letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--rule);padding:8px 11px;
@@ -302,12 +325,12 @@ footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
 </style>
 </head>
 <body>
-<div class="grain"></div>
+<div class="spot" id="spot"></div>
 
 <header class="top">
   <a class="brand" href="#" data-nav="home">
     <span class="brand-mark">FL</span>
-    <span class="brand-txt"><b>Fabrizio L'Aprea</b><em>Game QA Tester — FQA · LQA · Audio</em></span>
+    <span class="brand-txt"><b>Fabrizio L'Aprea</b><em>Game QA Tester · FQA · LQA · Audio</em></span>
   </a>
   <nav class="nav">
     <button data-nav="home" class="on">Home</button>
@@ -315,6 +338,11 @@ footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
     <button data-nav="about">About</button>
     <button data-nav="skills">Skills</button>
   </nav>
+  <button class="theme" id="theme" aria-label="Switch between light and dark">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.6v3M12 19.4v3M1.6 12h3M19.4 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+    <span class="tlabel">Dark</span>
+  </button>
   <a class="hire" href="mailto:fabriziolaprea@gmail.com"><i></i><span>Available · Remote</span></a>
 </header>
 
@@ -326,21 +354,21 @@ footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
     <div class="hero">
       <div>
         <div class="eyebrow"><span>Portfolio 2026</span><hr><span>Naples, Italy · Remote</span></div>
-        <h1>I find<br>what shipped<br><em>broken.</em></h1>
-        <p class="lede">Game QA tester with formal training and twenty years on every PlayStation generation.
-          <b>Nine documented bugs across five titles and three platforms</b> — six of them in shipped retail builds,
-          every one with reproduction steps, severity, category and video or screenshot evidence.
-          Core focus functional testing; native Italian for localization; a trained ear from two decades of
-          music production for audio.</p>
+        <h1>I test games and<br><em>write bug reports.</em></h1>
+        <p class="lede">I did the QA Tester course at Digital Bros Game Academy and I have been playtesting
+          and writing bug reports since 2024. There are <b>nine bugs here, across five games and three
+          platforms</b>, six of them in shipped retail builds. Each one has steps to reproduce, a severity,
+          a category and a video or a screenshot. My main focus is functional testing. I am Italian, so I
+          test localization too, and twenty years of music production help with audio.</p>
         <div class="stats">
-          <div class="stat"><b>9</b><span>Bugs<br>documented</span></div>
-          <div class="stat"><b>5</b><span>Titles<br>tested</span></div>
-          <div class="stat"><b>3</b><span>Platforms<br>PS5 · PC · Android</span></div>
-          <div class="stat"><b>13</b><span>Evidence files<br>clips &amp; screenshots</span></div>
+          <button class="stat" data-go="all"><b>9</b><span>Bugs<br>documented</span></button>
+          <button class="stat" data-go="all"><b>5</b><span>Games<br>tested</span></button>
+          <button class="stat" data-go="all"><b>3</b><span>Platforms<br>PS5 · PC · Android</span></button>
+          <button class="stat" data-go="all"><b>13</b><span>Evidence files<br>clips and screenshots</span></button>
         </div>
         <div class="cta">
-          <button class="btn" data-nav="work">Open the bug index →</button>
-          <a class="btn ghost" href="https://bit.ly/v2-portfolio" target="_blank" rel="noopener">Full spreadsheet ↗</a>
+          <button class="btn" data-nav="work">Open the bug index</button>
+          <a class="btn ghost" href="https://bit.ly/v2-portfolio" target="_blank" rel="noopener">Full spreadsheet</a>
         </div>
       </div>
 
@@ -350,14 +378,14 @@ footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
                alt="Helldivers 2 on PS5: the HUD grenade counter reads 4,294,967,279 out of 4.">
           <div class="ring ann"></div>
           <div class="conn ann"></div>
-          <div class="atag ann"><b>Bug 04 · Major · Functional</b><span>uint32 underflow · 2³²−17</span></div>
+          <div class="atag ann"><b>Bug 04 · Major · Functional</b><span>uint32 underflow, 2³²-17</span></div>
           <div class="mk tl ann"></div><div class="mk tr ann"></div>
           <div class="mk bl ann"></div><div class="mk br ann"></div>
           <div class="stamp ann">Repro 100% · evidence attached</div>
         </div>
         <figcaption>
           <label class="switch"><input type="checkbox" id="annoT" checked><span class="track"><span class="knob"></span></span>Annotations</label>
-          <span class="cap">Same frame. Player's eye / tester's eye.</span>
+          <span class="cap">The same frame, before and after</span>
         </figcaption>
         <p class="credit">My own capture, Helldivers 2 on PS5, Italian build. Bug 04 in the index.</p>
       </figure>
@@ -368,17 +396,18 @@ footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
 
   <div class="wrap">
     <div class="pg" style="padding-bottom:70px">
-      <div class="pg-h"><h2>What I actually do</h2><span class="lbl">Method</span></div>
+      <div class="pg-h"><h2>How I work</h2><span class="lbl">Method</span></div>
       <div class="grid4">
-        <div class="cell"><h4>01 — Reproduce</h4><p style="font-size:14.5px;line-height:1.62;color:var(--ink2)">
-          A bug nobody can reproduce is a bug nobody fixes. I isolate the exact sequence, then run it again until
-          I know the rate — 100% when it is deterministic, and I say <b>~57%</b> when it is not.</p></div>
-        <div class="cell"><h4>02 — Classify</h4><p style="font-size:14.5px;line-height:1.62;color:var(--ink2)">
-          Two axes, never fused: <b>severity</b> (Critical / Major / Minor / Trivial) and <b>category</b>
-          (Functional / Visual / Audio / Localization). A design observation is feedback, and carries no severity.</p></div>
-        <div class="cell"><h4>03 — Evidence</h4><p style="font-size:14.5px;line-height:1.62;color:var(--ink2)">
-          Thirteen clips and screenshots across nine bugs. Expected against actual, written so a developer
-          who has never seen the build can act on it without asking me a single question.</p></div>
+        <div class="cell"><h4>01 / Reproduce</h4><p class="cp">
+          I run the same steps again until I know how often the bug happens. When it is not every time,
+          I write the real number. One of the nine sits at about <b>57%</b> and the report says so.</p></div>
+        <div class="cell"><h4>02 / Classify</h4><p class="cp">
+          <b>Severity</b> and <b>category</b> are two separate fields, the way Jira keeps them. Severity is
+          Critical, Major, Minor or Trivial. Category is Functional, Visual, Audio or Localization. If something
+          is a design observation and not a defect, I mark it as feedback and leave the severity empty.</p></div>
+        <div class="cell"><h4>03 / Evidence</h4><p class="cp">
+          Thirteen clips and screenshots across the nine bugs. Every report puts the expected result next to
+          the actual one, so a developer who has never seen the build can work on it without asking me anything.</p></div>
       </div>
     </div>
   </div>
@@ -407,28 +436,27 @@ footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
 <!-- ============ ABOUT ============ -->
 <section class="view" id="v-about">
   <div class="wrap"><div class="pg">
-    <div class="pg-h"><h2>About</h2><span class="lbl">Naples, Italy · Remote</span></div>
+    <div class="pg-h"><h2>About</h2><span class="lbl">Naples, Italy</span></div>
     <div class="cols">
       <div class="prose">
-        <p>I test games the way I produce music: by listening for the thing that is one frame, one word or one
-          decibel out of place, then proving it happens on purpose.</p>
-        <p>Twenty years of DJing and music production trained an ear for mix balance, volume inconsistency and
-          sound that fires when it should not. That is not a metaphor for QA, it is the same skill — in ARC Raiders
-          it is what caught a merchant voice line triggering on maps it had no business playing on.
-          Releases under the alias <b>Micro-Ice</b> on Biometric Audio.</p>
-        <p>I completed the <b>QA Tester course at Digital Bros Game Academy</b> and have been independently
-          playtesting and documenting since 2024, across Android, PS5 and PC. Two of the nine bugs are
-          localization finds in Italian text — one of them in a shipped retail build, which is the kind of
-          error that reaches the player because nobody native read it in context.</p>
-        <p>No studio experience yet. What exists instead is a body of work anyone can open, reproduce and check,
-          which is the only part of this that is actually falsifiable.</p>
-        <p>Open to <b>remote and part-time work</b> in functional, localization and audio QA across Europe.</p>
+        <p>I am 35 and I live in Naples. I worked in bars and restaurants for years while testing games in my
+          own time, and I am now trying to make QA my actual job.</p>
+        <p>I did the <b>QA Tester course at Digital Bros Game Academy</b> in 2025, and I have been playtesting
+          and writing bug reports since 2024, on Android, PS5 and PC.</p>
+        <p>Two of the nine bugs are localization errors in Italian text. One of them is in a shipped retail
+          build, which is the kind of mistake that reaches the player because nobody native read it in context.</p>
+        <p>I have been a DJ and a music producer for about twenty years, under the name <b>Micro-Ice</b>, so I
+          pay attention to sound. In ARC Raiders that is how I noticed a merchant voice line playing on maps
+          where it should not have played at all.</p>
+        <p>I have no studio experience yet. What I have is the work on this site, which anyone can open and
+          check for themselves.</p>
+        <p>I am looking for <b>remote or part-time QA work</b>: functional, localization or audio.</p>
       </div>
       <div class="facts">
         <div class="fact"><span class="lbl">Based</span><b>Naples, Italy</b><span>Remote · Hybrid (Schengen)</span></div>
-        <div class="fact"><span class="lbl">Education</span><b>QA Tester Course</b><span>Digital Bros Game Academy · Feb–Apr 2025</span></div>
-        <div class="fact"><span class="lbl">Languages</span><b>Italian native · English C1</b><span>Localization testing EN ⇄ IT</span></div>
-        <div class="fact"><span class="lbl">Audio</span><b>DJ &amp; music producer</b><span>20+ years · Micro-Ice on Biometric Audio</span></div>
+        <div class="fact"><span class="lbl">Education</span><b>QA Tester Course</b><span>Digital Bros Game Academy, Feb to Apr 2025</span></div>
+        <div class="fact"><span class="lbl">Languages</span><b>Italian native, English C1</b><span>Localization testing, EN to IT</span></div>
+        <div class="fact"><span class="lbl">Audio</span><b>DJ and music producer</b><span>About 20 years, as Micro-Ice on Biometric Audio</span></div>
         <div class="fact"><span class="lbl">Contact</span><b>fabriziolaprea@gmail.com</b><span>+39 346 857 3095</span></div>
       </div>
     </div>
@@ -459,18 +487,18 @@ footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
 
     <div class="dist">
       <span class="lbl">Nine documented bugs by category</span>
-      <div class="bar"><i style="flex:5;background:var(--ink)"></i><i style="flex:2;background:#8b6a2b"></i><i style="flex:2;background:var(--ok)"></i></div>
+      <div class="bar"><i style="flex:5;background:var(--ink)"></i><i style="flex:2;background:var(--loc)"></i><i style="flex:2;background:var(--ok)"></i></div>
       <div class="key">
-        <div><i style="background:var(--ink)"></i>Functional — 5</div>
-        <div><i style="background:#8b6a2b"></i>Localization — 2</div>
-        <div><i style="background:var(--ok)"></i>Audio — 2</div>
+        <div><i style="background:var(--ink)"></i>Functional, 5</div>
+        <div><i style="background:var(--loc)"></i>Localization, 2</div>
+        <div><i style="background:var(--ok)"></i>Audio, 2</div>
       </div>
       <span class="lbl" style="display:block;margin-top:24px">By severity</span>
       <div class="bar"><i style="flex:4;background:var(--sev-major)"></i><i style="flex:5;background:var(--sev-minor)"></i></div>
       <div class="key">
-        <div><i style="background:var(--sev-major)"></i>Major — 4</div>
-        <div><i style="background:var(--sev-minor)"></i>Minor — 5</div>
-        <div style="color:var(--ink3)">Plus 2 design feedback — no severity by definition</div>
+        <div><i style="background:var(--sev-major)"></i>Major, 4</div>
+        <div><i style="background:var(--sev-minor)"></i>Minor, 5</div>
+        <div style="color:var(--ink3)">Plus 2 design feedback, which carry no severity</div>
       </div>
     </div>
   </div></div>
@@ -480,16 +508,16 @@ footer{border-top:1px solid var(--rule);background:var(--card2);margin-top:auto}
 
 <footer><div class="wrap"><div class="ft">
   <div>
-    <h5>Let's break something<br>before a player does.</h5>
+    <h5>Available for remote QA work.<br>Functional, localization or audio.</h5>
     <div class="ft-links">
       <a href="mailto:fabriziolaprea@gmail.com">fabriziolaprea@gmail.com</a>
       <a href="tel:+393468573095">+39 346 857 3095</a>
-      <a href="https://www.linkedin.com/in/fabrizio-l-aprea-309851277" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://bit.ly/v2-portfolio" target="_blank" rel="noopener">Spreadsheet ↗</a>
+      <a href="https://www.linkedin.com/in/fabrizio-l-aprea-309851277" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://bit.ly/v2-portfolio" target="_blank" rel="noopener">Spreadsheet</a>
     </div>
   </div>
   <div class="ft-meta">
-    Fabrizio L'Aprea<br>Game QA Tester — FQA · LQA · Audio<br>
+    Fabrizio L'Aprea<br>Game QA Tester · FQA · LQA · Audio<br>
     Naples, Italy · Available remote<br>
     <span style="color:var(--signal)">Portfolio build 2026.12</span>
   </div>
@@ -512,12 +540,12 @@ const G=[
        `Observe "Serata Film" highlighted in white (active) despite being on the wrong map`],
    note:`Maps tested, bug confirmed at 100% repro: Spazioporto ✓ · Città Sepolta ✓ · Campo di Battaglia della Diga ✓ · Varco Blu ✓. Correct behaviour observed on Stella Montis, where the quest is highlighted as expected.`,
    r:'100%',
-   m:[['Screenshot — Spazioporto','1vf2zXMneoPSIfdw0n0V0bqcOpSoXxrP1'],['Screenshot — Città Sepolta','1agMPWSYWWc_NV_uvoReZ7LaBNzsu4R16'],
-      ['Screenshot — Dam','1_Rlkw_0GFPmM8x8fNn15zwjs4S7LuJdJ'],['Screenshot — Varco Blu','1NLYuJZvLuA8gHl8lUNaCQ6YtHYsFM7e9']]},
+   m:[['Screenshot, Spazioporto','1vf2zXMneoPSIfdw0n0V0bqcOpSoXxrP1'],['Screenshot, Città Sepolta','1agMPWSYWWc_NV_uvoReZ7LaBNzsu4R16'],
+      ['Screenshot, Dam','1_Rlkw_0GFPmM8x8fNn15zwjs4S7LuJdJ'],['Screenshot, Varco Blu','1NLYuJZvLuA8gHl8lUNaCQ6YtHYsFM7e9']]},
   {s:'Minor',cat:'Audio',tags:['Audio','Game Logic'],
    short:'Apollo voice line on wrong maps',
    title:`Apollo's "Serata Film" voice line triggers on wrong maps`,
-   d:`Merchant Apollo's voice line referencing the "Serata Film" quest — assigned to Stella Montis — triggers during raids on unrelated maps, with no connection to the player's current location.`,
+   d:`Merchant Apollo's voice line referencing the "Serata Film" quest, assigned to Stella Montis, triggers during raids on unrelated maps, with no connection to the player's current location.`,
    e:`Apollo's voice line referencing "Serata Film" should trigger only when the player is deployed at Stella Montis.`,
    a:`The voice line triggers on unrelated maps during raids unrelated to Stella Montis.`,
    st:[`Accept the "Serata Film" quest from merchant Apollo (assigned location: Stella Montis)`,
@@ -527,8 +555,8 @@ const G=[
    r:'~57%', m:[['Clip','1hac5O1pM-MYjZ1qz5gy6ohmpHD9q5lF_']]},
   {s:'Major',cat:'Functional',tags:['Game Logic','3D Models'],
    short:'Queen slam clips bunker ceiling',
-   title:`Queen's ground slam penetrates bunker ceiling during Harvester event — Dam Battlegrounds`,
-   d:`During the Harvester event on Dam Battlegrounds, the Queen performs a ground slam near the underground bunker at Red Lakes, adjacent to the Raider Hatch. Despite the player being fully inside the bunker, the attack penetrates the ceiling — which is the Queen's floor level — dealing damage to players inside regardless of their position. The Queen's leg visibly clips through the structure above.`,
+   title:`Queen's ground slam penetrates the bunker ceiling during the Harvester event on Dam Battlegrounds`,
+   d:`During the Harvester event on Dam Battlegrounds, the Queen performs a ground slam near the underground bunker at Red Lakes, adjacent to the Raider Hatch. Despite the player being fully inside the bunker, the attack penetrates the ceiling, which is the Queen's floor level, dealing damage to players inside regardless of their position. The Queen's leg visibly clips through the structure above.`,
    e:`The bunker ceiling should block the Queen's ground slam. Players inside should receive no damage unless directly exposed.`,
    a:`The Queen's leg clips through the bunker ceiling. Damage is dealt to players inside, even when positioned away from the entrance and behind solid cover.`,
    st:[`Verify the Harvester event is active on Dam Battlegrounds`,`Deploy into the map`,
@@ -549,8 +577,8 @@ const G=[
        `Throw all grenades until one remains`,
        `Throw the last grenade and immediately open and close the stratagem menu (L1) multiple times`,
        `Observe the Helldiver holding a grenade despite the counter showing 0`,
-       `Throw the grenade — the counter jumps to an extreme value (4,294,967,279 / 4)`],
-   note:`4,294,967,279 is 2³²−17: the signature of an unsigned 32-bit counter decremented below zero and wrapping around.`,
+       `Throw the grenade, the counter jumps to an extreme value (4,294,967,279 / 4)`],
+   note:`4,294,967,279 is 2³²-17, the signature of an unsigned 32-bit counter decremented below zero and wrapping around.`,
    r:'100%', m:[['Screenshot','1eHeOQIv2KS23ZaxJ2huAbOtoakjI0pLF']]}
  ]},
 {k:'fs',t:'Forever Skies',p:'PC / Steam',y:'2026',b:'Version 1.2.2 · Build #43949',c:'Independent retail playtesting',
@@ -558,7 +586,7 @@ const G=[
   {s:'Major',cat:'Functional',tags:['UX','Game Logic'],
    short:'Infinite water refill exploit',
    title:'Full refill achieved by pouring "Old Canned Water" into boiler',
-   d:`Pouring "Old Canned Water" into the boiler is blocked by game logic — yet all empty bottles in inventory are filled without consuming the resource. This breaks core survival mechanics.`,
+   d:`Pouring "Old Canned Water" into the boiler is blocked by game logic, yet all empty bottles in inventory are filled without consuming the resource. This breaks core survival mechanics.`,
    e:`The action is blocked; nothing happens in the inventory.`,
    a:`All empty bottles are filled without consuming the Old Canned Water.`,
    st:[`Find "Old Canned Water" and approach the boiler`,`Equip one or more empty bottles`,
@@ -608,7 +636,7 @@ const G=[
   {s:'Feedback',cat:'Design',tags:['UX','Game Logic'],
    short:'"Waiting" shows no damage change',
    title:'"Hunter" ability "Waiting" shows no noticeable damage change',
-   d:`The "Hunter" skill "Waiting", which should increase strength and dexterity by 20–30–40%, does not show a noticeable impact on damage dealt (still 164 with "Sword"). May indicate a bug or an undocumented design choice. Flagged for developer review rather than filed as a defect.`,
+   d:`The "Hunter" skill "Waiting", which should increase strength and dexterity by 20, 30 or 40%, does not show a noticeable impact on damage dealt (still 164 with "Sword"). May indicate a bug or an undocumented design choice. Flagged for developer review rather than filed as a defect.`,
    e:`A visible damage increase after activation.`,
    a:`Damage remains unchanged (164).`,
    st:[`Activate the "Waiting" skill, then observe damage output before and after`],
@@ -629,6 +657,32 @@ const B=[];
 G.forEach(g=>g.bugs.forEach(b=>B.push(Object.assign({},b,{g:g}))));
 B.forEach((b,i)=>b.i=i);
 
+/* ===================== THEME ===================== */
+const root=document.documentElement, tbtn=document.getElementById('theme'), tlab=tbtn.querySelector('.tlabel');
+function setTheme(t,save){
+  root.setAttribute('data-theme',t);
+  tlab.textContent = t==='dark' ? 'Light' : 'Dark';
+  if(save){ try{localStorage.setItem('fl-theme',t)}catch(e){} }
+}
+let saved=null; try{saved=localStorage.getItem('fl-theme')}catch(e){}
+setTheme(saved || (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),false);
+tbtn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',true));
+
+/* ============== POINTER LIGHT (background) ============== */
+(function(){
+  const el=document.getElementById('spot');
+  if(!el||!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let tx=innerWidth/2,ty=innerHeight*.4,cx=tx,cy=ty,run=false;
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;
+    if(!run){run=true;el.classList.add('live');requestAnimationFrame(tick)}},{passive:true});
+  function tick(){
+    cx+=(tx-cx)*.045; cy+=(ty-cy)*.045;
+    el.style.setProperty('--mx',cx.toFixed(1)+'px');
+    el.style.setProperty('--my',cy.toFixed(1)+'px');
+    requestAnimationFrame(tick);
+  }
+})();
+
 /* ===================== NAV ===================== */
 const views={home:'v-home',work:'v-work',about:'v-about',skills:'v-skills'};
 function go(n){
@@ -640,13 +694,14 @@ function go(n){
   history.replaceState(null,'','#'+n);
 }
 document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.nav)}));
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go('work')));
 
 /* ===================== HOME ===================== */
 document.getElementById('annoT').addEventListener('change',e=>{
   document.getElementById('frame').classList.toggle('on',e.target.checked);
 });
-const words=['9 bugs documented','5 titles tested','3 platforms','13 evidence files','functional',
- 'localization — IT native','audio qa','jira','repro steps on every entry','expected / actual',
+const words=['9 bugs documented','5 games tested','3 platforms','13 evidence files','functional',
+ 'localization, IT native','audio qa','jira','repro steps on every entry','expected / actual',
  'severity + category','ps5 · pc · android'];
 const strip=document.getElementById('strip');
 const seg='<span>'+words.map(w=>w+' <i>/</i>').join(' ')+'</span>';
@@ -697,7 +752,7 @@ function select(i,open){
   const prev=pos>0?vis[pos-1]:null, next=pos<vis.length-1?vis[pos+1]:null;
   const isFb=b.s==='Feedback';
   detail.innerHTML=`<div class="dt">
-    <button class="back" id="back">← Index</button>
+    <button class="back" id="back">Back to index</button>
     <div class="crumb"><b>${esc(b.g.t)}</b><span>/</span>${esc(b.g.p)}<span>/</span>${esc(b.g.y)}<span>/</span>${esc(b.g.b)}</div>
     <div class="badges">
       <span class="bdg kind${isFb?' fb':''}">${isFb?'Design feedback':'Bug'}</span>
@@ -727,8 +782,8 @@ function select(i,open){
         :`<p style="font-size:14px;color:var(--ink3)">Logged in the shared tracker during collaborative testing; no standalone capture.</p>`}
     </div>
     <div class="nextbar">
-      <button id="pv" ${prev?'':'disabled'}>← Previous<b>${prev?esc(prev.short):'—'}</b></button>
-      <button id="nx" class="r" ${next?'':'disabled'}>Next →<b>${next?esc(next.short):'—'}</b></button>
+      <button id="pv" ${prev?'':'disabled'}>Previous<b>${prev?esc(prev.short):''}</b></button>
+      <button id="nx" class="r" ${next?'':'disabled'}>Next<b>${next?esc(next.short):''}</b></button>
     </div></div>`;
   detail.scrollTop=0;
   if(open) work.classList.add('open');
