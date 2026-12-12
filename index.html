@@ -18,7 +18,7 @@
   --ok:#2d7a58; --loc:#8b6a2b;
   --actual-bg:#f6edec; --actual-hot:#f0d6d4;
   --band:#121211; --band-ink:#e5e4e0;
-  --spot:rgba(90,96,110,.10);
+  --spot:rgba(66,74,92,.17);
   --mono:'Martian Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
@@ -31,20 +31,20 @@ html[data-theme="dark"]{
   --ok:#49b185; --loc:#c79a4a;
   --actual-bg:rgba(232,88,79,.09); --actual-hot:rgba(232,88,79,.19);
   --band:#e5e4e0; --band-ink:#111316;
-  --spot:rgba(150,170,200,.07);
+  --spot:rgba(150,175,215,.13);
 }
 html{background:var(--paper)}
 html,body{transition:background-color .25s ease,color .25s ease}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  background:var(--paper); color:var(--ink); font-family:var(--sans);
+  background:transparent; color:var(--ink); font-family:var(--sans);
   -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.5;
   min-height:100vh; display:flex; flex-direction:column;
 }
 /* soft light that follows the pointer, behind everything */
 .spot{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease;
-  background:radial-gradient(620px circle at var(--mx,50%) var(--my,40%),var(--spot),transparent 68%)}
+  background:radial-gradient(760px circle at var(--mx,50%) var(--my,40%),var(--spot),transparent 70%)}
 .spot.live{opacity:1}
 @media(prefers-reduced-motion:reduce){.spot{display:none}}
 .mono{font-family:var(--mono)}
@@ -825,5 +825,9 @@ document.addEventListener('keydown',e=>{
 render(); select(0);
 const h=location.hash.replace('#',''); if(views[h]) go(h);
 </script>
+
+<!-- Visit counter (GoatCounter). Privacy friendly, no cookies, no consent banner needed. -->
+<script data-goatcounter="https://faberrun.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
